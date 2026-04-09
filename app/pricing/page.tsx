@@ -4,6 +4,11 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, Loader2, CheckCircle, XCircle } from "lucide-react";
 import Link from "next/link";
+import {
+  GLOBAL_SUBSCRIPTION_DAILY_APPROX,
+  GLOBAL_SUBSCRIPTION_MONTHLY_PRICE,
+  GLOBAL_SUBSCRIPTION_PRICE_LABEL,
+} from "@/lib/pricing/globalPlan";
 
 type Plan = {
   id: "global";
@@ -18,7 +23,7 @@ type Plan = {
 const GLOBAL_PLAN: Plan = {
   id: "global",
   name: "VCM Pro Save",
-  price: "$11 / mo",
+  price: GLOBAL_SUBSCRIPTION_PRICE_LABEL,
   badge: "Single plan",
   description: "One subscription for your whole account across tools and workstations.",
   gradient: "from-emerald-500 to-teal-600",
@@ -60,7 +65,7 @@ const COMPARISON_ROWS = [
   { label: "Save tool presets", free: "No", pro: "Yes" },
   { label: "Save outputs to Workspace", free: "No", pro: "Yes" },
   { label: "Access from any device after login", free: "Limited", pro: "Yes" },
-  { label: "Monthly price", free: "$0", pro: "$11" },
+  { label: "Monthly price", free: "$0", pro: `$${GLOBAL_SUBSCRIPTION_MONTHLY_PRICE}` },
 ];
 
 const FAQS = [
@@ -81,7 +86,7 @@ const FAQS = [
 const PROOF_STATS = [
   { label: "Tools available today", value: "100+" },
   { label: "Workstation modes", value: "3" },
-  { label: "Cost per day", value: "~$0.37" },
+  { label: "Cost per day", value: GLOBAL_SUBSCRIPTION_DAILY_APPROX },
 ];
 
 const TESTIMONIALS = [

@@ -7,6 +7,7 @@ import { Upload, Download, FileImage, Zap, Shield, Clock, ChevronDown, ChevronUp
 import ExploreMoreTools from '@/components/ExploreMoreTools';
 import PostResultUpsell from '@/components/PostResultUpsell';
 import { useToolPresets, type ToolPresetRecord } from '@/lib/hooks/useToolPresets';
+import { GLOBAL_SUBSCRIPTION_SHORT_LABEL } from '@/lib/pricing/globalPlan';
 import { ToolPresetBar } from '@/components/presets/ToolPresetBar';
 
 type CompressionLevel = 'light' | 'balanced' | 'max';
@@ -162,7 +163,7 @@ export default function GifCompressorPage() {
         if (response.status === 401 || data.error === 'Unauthorized') {
           alert('Please sign in to save to your workspace');
         } else if (response.status === 403 || data.code === 'SUBSCRIPTION_REQUIRED') {
-          alert('Workspace saving is part of the $11/mo global subscription. Visit Pricing to unlock it.');
+          alert(`Workspace saving is part of the ${GLOBAL_SUBSCRIPTION_SHORT_LABEL} global subscription. Visit Pricing to unlock it.`);
         } else {
           alert('Failed to save. Please try again.');
         }

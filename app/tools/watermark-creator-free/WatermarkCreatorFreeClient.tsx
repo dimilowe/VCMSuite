@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Image as ImageIcon, Type, Upload } from "lucide-react";
 import { useToolPresets, type ToolPresetRecord } from "@/lib/hooks/useToolPresets";
+import { GLOBAL_SUBSCRIPTION_SHORT_LABEL } from "@/lib/pricing/globalPlan";
 import { ToolPresetBar } from "@/components/presets/ToolPresetBar";
 import { TOOL_QUICK_IMPORT_EVENT, type ToolQuickImportDetail } from "@/lib/workspace/toolQuickImport";
 import { fileFromWorkspaceDrag } from "@/lib/workspace/workspaceDragImport";
@@ -641,7 +642,7 @@ export default function WatermarkCreatorFreeClient() {
             presets={presets}
             onApply={applyPreset}
             canSave={canSavePresets}
-            lockedMessage="Preset saving is part of the $11/mo global subscription."
+            lockedMessage={`Preset saving is part of the ${GLOBAL_SUBSCRIPTION_SHORT_LABEL} global subscription.`}
           />
           {mode === "image" && (
             <p className="text-xs text-gray-500 -mt-2">

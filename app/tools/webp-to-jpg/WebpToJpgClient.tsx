@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { Upload, Download, Trash2, Image as ImageIcon, Check, AlertCircle, Loader2, Archive, Shield, Bookmark } from "lucide-react";
 import JSZip from "jszip";
 import { useToolPresets, type ToolPresetRecord } from "@/lib/hooks/useToolPresets";
+import { GLOBAL_SUBSCRIPTION_SHORT_LABEL } from "@/lib/pricing/globalPlan";
 import { ToolPresetBar } from "@/components/presets/ToolPresetBar";
 import { TOOL_QUICK_IMPORT_EVENT, type ToolQuickImportDetail } from "@/lib/workspace/toolQuickImport";
 import { fileFromWorkspaceDrag } from "@/lib/workspace/workspaceDragImport";
@@ -371,7 +372,7 @@ export default function WebpToJpgClient() {
         if (response.status === 401 || data.error === "Unauthorized") {
           alert("Please sign in to save to your workspace");
         } else if (response.status === 403 || data.code === "SUBSCRIPTION_REQUIRED") {
-          alert("Workspace saving is part of the $11/mo global subscription. Visit Pricing to unlock it.");
+          alert(`Workspace saving is part of the ${GLOBAL_SUBSCRIPTION_SHORT_LABEL} global subscription. Visit Pricing to unlock it.`);
         } else {
           alert("Failed to save. Please try again.");
         }
