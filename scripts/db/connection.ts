@@ -15,20 +15,19 @@ export function getDbTarget(): Target {
 }
 
 export function resolveDatabaseUrl(target: Target): string {
-  const devUrl = process.env.DATABASE_URL_DEV;
   const prodUrl = process.env.DATABASE_URL_PROD;
   const fallback = process.env.DATABASE_URL;
 
   if (target === "prod") {
     return prodUrl || fallback || "";
   }
-  return devUrl || fallback || "";
+  return fallback || "";
 }
 
 export function createDbPool(target = getDbTarget()): Pool {
   const connectionString = resolveDatabaseUrl(target);
   if (!connectionString) {
-    const varName = target === "prod" ? "DATABASE_URL_PROD" : "DATABASE_URL_DEV";
+    const varName = target === "prod" ? "DATABASE_URL_PROD" : "DATABASE_URL";
     throw new Error(
       `No database URL found for target "${target}". Set ${varName} (or DATABASE_URL as fallback).`,
     );

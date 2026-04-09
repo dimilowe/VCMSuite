@@ -1,4 +1,5 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
+import { Pool as NeonPool, neonConfig } from '@neondatabase/serverless';
+import { Pool as PgPool } from "pg";
 import ws from "ws";
 import { recordDbQuery } from "@/lib/ops/metrics";
 
@@ -6,7 +7,7 @@ import { recordDbQuery } from "@/lib/ops/metrics";
 neonConfig.webSocketConstructor = ws;
 
 type RuntimeTarget = "dev" | "prod";
-type SourceVar = "DATABASE_URL_DEV" | "DATABASE_URL_PROD" | "DATABASE_URL";
+type SourceVar = "DATABASE_URL_PROD" | "DATABASE_URL";
 type RuntimeDbMeta = {
   target: RuntimeTarget;
   sourceVar: SourceVar;
@@ -24,7 +25,6 @@ function parseRuntimeTarget(): RuntimeTarget {
 
 function resolveRuntimeDatabaseUrl(): { url: string; sourceVar: SourceVar; target: RuntimeTarget } | null {
   const target = parseRuntimeTarget();
-  const devUrl = process.env.DATABASE_URL_DEV;
   const prodUrl = process.env.DATABASE_URL_PROD;
   const fallback = process.env.DATABASE_URL;
 
@@ -34,7 +34,6 @@ function resolveRuntimeDatabaseUrl(): { url: string; sourceVar: SourceVar; targe
     return null;
   }
 
-  if (devUrl) return { url: devUrl, sourceVar: "DATABASE_URL_DEV", target };
   if (fallback) return { url: fallback, sourceVar: "DATABASE_URL", target };
   return null;
 }
@@ -56,12 +55,10 @@ const runtimeDb = resolveRuntimeDatabaseUrl();
 
 if (!runtimeDb) {
   throw new Error(
-    "No database URL configured for runtime. Set DATABASE_URL_PROD (prod) or DATABASE_URL_DEV (dev), with DATABASE_URL as fallback.",
+    "No database URL configured for runtime. Set DATABASE_URL for local/dev and DATABASE_URL_PROD for production if needed.",
   );
 }
 
-// Use Neon serverless driver for both dev and production
-// This ensures one shared database across all environments
 function readPositiveIntEnv(name: string, fallback: number): number {
   const raw = process.env[name];
   if (!raw) return fallback;
@@ -69,21 +66,43 @@ function readPositiveIntEnv(name: string, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function isLocalConnectionString(connectionString: string): boolean {
+  try {
+    const parsed = new URL(connectionString);
+    return ["localhost", "127.0.0.1", "::1"].includes(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 const isProductionBuild = process.env.NEXT_PHASE === "phase-production-build";
 const defaultPoolMax = isProductionBuild ? 2 : 10;
 const defaultConnectTimeoutMs = isProductionBuild ? 10000 : 30000;
 const defaultIdleTimeoutMs = 30000;
+const useLocalPgDriver = isLocalConnectionString(runtimeDb.url);
 
-export const pool = new Pool({
-  connectionString: runtimeDb.url,
-  max: readPositiveIntEnv("DB_POOL_MAX", defaultPoolMax),
-  idleTimeoutMillis: readPositiveIntEnv("DB_POOL_IDLE_TIMEOUT_MS", defaultIdleTimeoutMs),
-  connectionTimeoutMillis: readPositiveIntEnv(
-    "DB_POOL_CONNECT_TIMEOUT_MS",
-    defaultConnectTimeoutMs
-  ),
-  allowExitOnIdle: true,
-});
+export const pool = useLocalPgDriver
+  ? new PgPool({
+      connectionString: runtimeDb.url,
+      max: readPositiveIntEnv("DB_POOL_MAX", defaultPoolMax),
+      idleTimeoutMillis: readPositiveIntEnv("DB_POOL_IDLE_TIMEOUT_MS", defaultIdleTimeoutMs),
+      connectionTimeoutMillis: readPositiveIntEnv(
+        "DB_POOL_CONNECT_TIMEOUT_MS",
+        defaultConnectTimeoutMs
+      ),
+      allowExitOnIdle: true,
+      ssl: false,
+    })
+  : new NeonPool({
+      connectionString: runtimeDb.url,
+      max: readPositiveIntEnv("DB_POOL_MAX", defaultPoolMax),
+      idleTimeoutMillis: readPositiveIntEnv("DB_POOL_IDLE_TIMEOUT_MS", defaultIdleTimeoutMs),
+      connectionTimeoutMillis: readPositiveIntEnv(
+        "DB_POOL_CONNECT_TIMEOUT_MS",
+        defaultConnectTimeoutMs
+      ),
+      allowExitOnIdle: true,
+    });
 
 const fingerprint = safeDbFingerprint(runtimeDb.url);
 const runtimeDbMeta: RuntimeDbMeta = {

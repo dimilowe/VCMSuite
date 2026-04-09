@@ -32,7 +32,7 @@ interface NavDropdown {
 }
 
 const productDropdown: NavDropdown = {
-  label: "Products",
+  label: "Store",
   items: [
     { label: "Apps", href: "/apps", description: "Premium applications for creators" },
     { label: "Downloads", href: "/downloads", description: "Digital downloads & assets" },
@@ -206,30 +206,37 @@ export function Navbar() {
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
               <span className="text-xl font-bold text-gray-900">VCM Suite</span>
-              <span className="text-xs text-gray-500 hidden sm:inline">Creator Campus</span>
+              <span className="text-xs text-gray-500 hidden sm:inline">Tools Library</span>
             </Link>
             
             <div className="hidden md:flex items-center space-x-1">
-              {/* Products Dropdown */}
+              <Link
+                href="/tools"
+                className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-orange-500 hover:bg-gray-50 transition-colors rounded-lg"
+              >
+                Tools
+              </Link>
+
+              {/* Store Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownEnter("Products")}
+                onMouseEnter={() => handleDropdownEnter("Store")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button
                   className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
-                    openDropdown === "Products" 
+                    openDropdown === "Store" 
                       ? 'text-orange-500 bg-orange-50' 
                       : 'text-gray-700 hover:text-orange-500 hover:bg-gray-50'
                   }`}
                 >
-                  Products
+                  Store
                   <ChevronDown className={`h-4 w-4 transition-transform ${
-                    openDropdown === "Products" ? 'rotate-180' : ''
+                    openDropdown === "Store" ? 'rotate-180' : ''
                   }`} />
                 </button>
                 
-                {openDropdown === "Products" && (
+                {openDropdown === "Store" && (
                   <div className="absolute top-full left-0 pt-2 z-[80]">
                     <div className="bg-white border border-gray-200 rounded-xl shadow-xl min-w-[280px] overflow-hidden">
                       <div className="py-2">
@@ -412,7 +419,7 @@ export function Navbar() {
                     <div className="p-6 text-center">
                       <Bookmark className="h-10 w-10 text-gray-300 mx-auto mb-3" />
                       <p className="text-gray-500 text-sm">No saved items yet</p>
-                      <p className="text-gray-400 text-xs mt-1">Browse products and save items for later</p>
+                      <p className="text-gray-400 text-xs mt-1">Save useful items to revisit later</p>
                     </div>
                   ) : (
                     <>
@@ -569,17 +576,41 @@ export function Navbar() {
             <div>
               <button
                 onClick={() => setMobileOpenDropdown(
-                  mobileOpenDropdown === "Products" ? null : "Products"
+                  mobileOpenDropdown === "Store" ? null : "Store"
                 )}
                 className="flex items-center justify-between w-full text-sm font-medium py-3 text-gray-700"
               >
-                Products
+                Tools
+              </button>
+
+              <div className="pl-4 pb-2 space-y-1">
+                <Link
+                  href="/tools"
+                  className="block py-2 text-sm text-gray-600 hover:text-orange-500 transition-colors"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setMobileOpenDropdown(null);
+                  }}
+                >
+                  All Tools
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <button
+                onClick={() => setMobileOpenDropdown(
+                  mobileOpenDropdown === "Store" ? null : "Store"
+                )}
+                className="flex items-center justify-between w-full text-sm font-medium py-3 text-gray-700"
+              >
+                Store
                 <ChevronDown className={`h-4 w-4 transition-transform ${
-                  mobileOpenDropdown === "Products" ? 'rotate-180' : ''
+                  mobileOpenDropdown === "Store" ? 'rotate-180' : ''
                 }`} />
               </button>
               
-              {mobileOpenDropdown === "Products" && (
+              {mobileOpenDropdown === "Store" && (
                 <div className="pl-4 pb-2 space-y-1">
                   {productDropdown.items.map((item) => (
                     <Link

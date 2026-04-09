@@ -5,8 +5,8 @@ import { recordApiInvocation } from "@/lib/ops/metrics";
 
 const SUNSET_MODE = false;
 const SUNSET_MESSAGE = "VCM Suite is now closed. Thank you for your support over the years.";
-const TOOLS_PUBLIC_DISABLED = true;
-const TOOLS_API_DISABLED = true;
+const TOOLS_PUBLIC_DISABLED = false;
+const TOOLS_API_DISABLED = false;
 
 const API_RATE_WINDOW_MS = 10 * 60 * 1000;
 const API_DEFAULT_LIMIT = 120;

@@ -1,17 +1,47 @@
-const { Pool, neonConfig } = require('@neondatabase/serverless');
+const { Pool: NeonPool, neonConfig } = require('@neondatabase/serverless');
+const { Pool: PgPool } = require('pg');
+const { loadEnvConfig } = require('@next/env');
 const ws = require('ws');
+
+loadEnvConfig(process.cwd());
 
 neonConfig.webSocketConstructor = ws;
 
-const pool = new Pool({ 
-  connectionString: process.env.DATABASE_URL,
-  connectionTimeoutMillis: 30000,
-});
+function isLocalConnectionString(connectionString) {
+  try {
+    const parsed = new URL(connectionString);
+    return ['localhost', '127.0.0.1', '::1'].includes(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required to run scripts/setup-database.js');
+}
+
+const pool = isLocalConnectionString(connectionString)
+  ? new PgPool({
+      connectionString,
+      connectionTimeoutMillis: 30000,
+      ssl: false,
+    })
+  : new NeonPool({
+      connectionString,
+      connectionTimeoutMillis: 30000,
+    });
 
 async function setupDatabase() {
   console.log('Setting up VCM Store database...\n');
 
   try {
+    console.log(`Using database: ${connectionString}\n`);
+
+    console.log('Ensuring pgcrypto extension...');
+    await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto`);
+
     // Create users table
     console.log('Creating users table...');
     await pool.query(`
@@ -112,8 +142,91 @@ async function setupDatabase() {
       )
     `);
 
+    // Create cms_objects table
+    console.log('Creating cms_objects table...');
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS cms_objects (
+        id BIGSERIAL PRIMARY KEY,
+        slug TEXT NOT NULL UNIQUE,
+        type TEXT NOT NULL,
+        cluster_slug TEXT,
+        pillar_slug TEXT,
+        cloud_tags TEXT[] DEFAULT '{}'::text[],
+        featured BOOLEAN NOT NULL DEFAULT FALSE,
+        data JSONB NOT NULL DEFAULT '{}'::jsonb,
+        word_count INTEGER,
+        health INTEGER,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+
+    // Create tools table
+    console.log('Creating tools table...');
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS tools (
+        id BIGSERIAL PRIMARY KEY,
+        slug TEXT NOT NULL UNIQUE,
+        name TEXT NOT NULL,
+        description TEXT,
+        engine TEXT,
+        cluster TEXT,
+        segment TEXT,
+        status TEXT NOT NULL DEFAULT 'draft',
+        link_status TEXT NOT NULL DEFAULT 'Not Ready',
+        is_indexed BOOLEAN NOT NULL DEFAULT FALSE,
+        in_directory BOOLEAN NOT NULL DEFAULT FALSE,
+        featured BOOLEAN NOT NULL DEFAULT FALSE,
+        blueprint_id TEXT,
+        dimensions JSONB,
+        link_rules JSONB,
+        category TEXT,
+        tags TEXT[] DEFAULT '{}'::text[],
+        icon TEXT,
+        icon_bg TEXT,
+        priority INTEGER NOT NULL DEFAULT 50,
+        is_new BOOLEAN NOT NULL DEFAULT FALSE,
+        is_trending BOOLEAN NOT NULL DEFAULT FALSE,
+        is_mbb BOOLEAN NOT NULL DEFAULT FALSE,
+        input_type TEXT,
+        output_type TEXT,
+        primary_keyword TEXT,
+        secondary_keywords TEXT[] DEFAULT '{}'::text[],
+        search_intent TEXT,
+        pillar_slug TEXT,
+        recommended_tools TEXT[] DEFAULT '{}'::text[],
+        recommended_articles TEXT[] DEFAULT '{}'::text[],
+        related_tools TEXT[] DEFAULT '{}'::text[],
+        related_articles TEXT[] DEFAULT '{}'::text[],
+        source TEXT,
+        required_clouds TEXT[] DEFAULT '{}'::text[],
+        required_tier TEXT NOT NULL DEFAULT 'free',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        deleted_at TIMESTAMPTZ
+      )
+    `);
+
+    // Create global_urls table
+    console.log('Creating global_urls table...');
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS global_urls (
+        id BIGSERIAL PRIMARY KEY,
+        url TEXT NOT NULL UNIQUE,
+        type TEXT NOT NULL,
+        title TEXT,
+        cms_slug TEXT,
+        is_indexed BOOLEAN NOT NULL DEFAULT FALSE,
+        indexed_at TIMESTAMPTZ,
+        canonical TEXT,
+        notes TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+
     console.log('\n✅ Database setup complete!');
-    console.log('All 7 tables created successfully.\n');
+    console.log('Core bootstrap tables created successfully.\n');
 
     // Verify tables
     const result = await pool.query(`

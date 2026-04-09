@@ -6,12 +6,12 @@ This project now supports target-aware DB commands with migration tracking.
 
 Set these in Replit Secrets (or your shell):
 
-- `DATABASE_URL_DEV`
-- `DATABASE_URL_PROD`
+- `DATABASE_URL` for local/dev
+- `DATABASE_URL_PROD` for production
 
 Optional fallback:
 
-- `DATABASE_URL` (used only if target-specific variable is missing)
+- `DATABASE_URL` can also be used in production if you intentionally want one shared database
 
 ## Commands
 

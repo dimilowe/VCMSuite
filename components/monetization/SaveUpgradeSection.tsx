@@ -119,10 +119,10 @@ export default function SaveUpgradeSection() {
 
   const repeatTrigger = usage.sessions >= 2 || usage.outputs >= 3;
   const proofLine = usage.outputs >= 4
-    ? `You triggered this tool ${usage.outputs} times this week. Save your setup and outputs once so you never redo work.`
+    ? `You triggered this tool ${usage.outputs} times this week. Turn on saving so your setup and outputs are still here next time.`
     : usage.sessions >= 2
-      ? `You came back ${usage.sessions} sessions this week. Save your presets and outputs so momentum compounds.`
-      : "Tools are free to use. Subscribe to save your work in Workspace and store reusable tool presets.";
+      ? `You came back ${usage.sessions} sessions this week. Enable saves and presets so you stop rebuilding from scratch.`
+      : "Tools are free to use. If you want synced saves, enable Workspace and reusable presets.";
 
   return (
     <>
@@ -131,17 +131,17 @@ export default function SaveUpgradeSection() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-                Upgrade to Save
+                Optional Saving
               </p>
               <h2 className="text-2xl font-bold text-gray-900 mt-1">
-                Keep your best outputs and presets
+                Save results across sessions
               </h2>
               <p className="text-gray-600 mt-2">
                 {proofLine}
               </p>
               <p className="text-sm text-amber-700 mt-2 inline-flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4" />
-                Close tab = settings/results gone unless saved.
+                Close tab = settings/results stay local unless you save them.
               </p>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function SaveUpgradeSection() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <FolderOpen className="w-5 h-5 text-emerald-700" />
-                  <span className="font-semibold text-gray-900">Save to Workspace</span>
+                  <span className="font-semibold text-gray-900">Enable Workspace Saves</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-emerald-700 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -168,7 +168,7 @@ export default function SaveUpgradeSection() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <BookmarkPlus className="w-5 h-5 text-emerald-700" />
-                  <span className="font-semibold text-gray-900">Save Tool Presets</span>
+                  <span className="font-semibold text-gray-900">Enable Preset Saving</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-emerald-700 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -184,14 +184,14 @@ export default function SaveUpgradeSection() {
             <div className="pointer-events-auto rounded-xl border border-emerald-300 bg-white/95 backdrop-blur shadow-lg px-4 py-3 flex items-center justify-between gap-3">
               <p className="text-sm text-gray-800">
                 {repeatTrigger
-                  ? `You are using this repeatedly. Save outputs + presets so you never restart from scratch.`
-                  : "Save your work and tool presets with one subscription."}
+                  ? `You are using this repeatedly. Turn on saves so you do not restart from scratch.`
+                  : "Want synced saves and reusable presets?"}
               </p>
               <Link
                 href="/pricing"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors whitespace-nowrap"
               >
-                Upgrade to Save
+                See Saving Plans
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

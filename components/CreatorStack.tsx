@@ -1,30 +1,30 @@
 import Link from "next/link";
-import { Check, Bell, QrCode, Cloud, ArrowRight } from "lucide-react";
+import { Check, MessageCircleQuestion, Lightbulb, LayoutGrid, ArrowRight } from "lucide-react";
 
 const recommendations = [
   {
-    benefit: "Boost video clicks",
-    product: "Nudge",
-    href: "/products/nudge",
-    icon: Bell,
+    benefit: "Get direct help",
+    product: "VCM Answers",
+    href: "/answers",
+    icon: MessageCircleQuestion,
+    color: "bg-blue-500",
+    available: true,
+  },
+  {
+    benefit: "Find your next angle",
+    product: "Ideas Hub",
+    href: "/ideas",
+    icon: Lightbulb,
     color: "bg-amber-500",
     available: true,
   },
   {
-    benefit: "Grow your follower count",
-    product: "QR Social",
-    href: "/products/qrsocial",
-    icon: QrCode,
-    color: "bg-cyan-500",
+    benefit: "Open another utility",
+    product: "All Tools",
+    href: "/tools/all",
+    icon: LayoutGrid,
+    color: "bg-orange-500",
     available: true,
-  },
-  {
-    benefit: "Manage your creator files",
-    product: "VCM Skydrive",
-    href: "#",
-    icon: Cloud,
-    color: "bg-blue-500",
-    available: false,
   },
 ];
 
@@ -37,12 +37,12 @@ export default function CreatorStack() {
             <Check className="w-5 h-5 text-white" />
           </div>
           <h3 className="text-lg md:text-xl font-bold text-gray-900">
-            Recommended For You
+            Keep Exploring
           </h3>
         </div>
         
         <p className="text-gray-600 text-sm mb-6">
-          Complete your creator toolkit with these powerful apps
+          Stay inside the tool ecosystem with a few high-signal next clicks.
         </p>
         
         <div className="grid sm:grid-cols-3 gap-4">
@@ -71,29 +71,7 @@ export default function CreatorStack() {
                     </div>
                   </div>
                 </Link>
-              ) : (
-                <div className="bg-white border border-gray-200 rounded-xl p-4 opacity-60">
-                  <div className="flex items-start gap-3">
-                    <div className={`${rec.color} w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0`}>
-                      <rec.icon className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-gray-500 text-xs font-medium mb-1">
-                        <Check className="w-3.5 h-3.5" />
-                        <span>{rec.benefit}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-gray-700">
-                          {rec.product}
-                        </span>
-                        <span className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">
-                          Coming Soon
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+              ) : null}
             </div>
           ))}
         </div>

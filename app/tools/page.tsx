@@ -7,14 +7,14 @@ import { getToolsForDirectory, type DirectoryTool } from "@/lib/tools/getToolsFo
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "VCM Tools Explorer — 50+ Free Creator Tools",
+  title: "VCM Tools Explorer — 50+ Free Online Tools",
   description: "A curated library of powerful utilities for creators, businesses, and everyday workflows. Image resizers, AI tools, calculators, and more — all 100% free.",
   keywords: "free tools, creator tools, image resizer, youtube thumbnail maker, instagram resizer, calorie calculator, AI tools, pdf editor, gif compressor",
   alternates: {
     canonical: "/tools",
   },
   openGraph: {
-    title: "VCM Tools Explorer — 50+ Free Creator Tools",
+    title: "VCM Tools Explorer — 50+ Free Online Tools",
     description: "A curated library of powerful utilities for creators, businesses, and everyday workflows.",
     type: "website",
     url: "/tools",
@@ -46,7 +46,7 @@ function generateSchemaMarkup(tools: DirectoryTool[]) {
         "@type": "WebPage",
         "@id": "https://vcmsuite.com/tools",
         "url": "https://vcmsuite.com/tools",
-        "name": "VCM Tools Explorer — Free Creator Tools",
+        "name": "VCM Tools Explorer — Free Online Tools",
         "description": "A curated library of powerful utilities for creators, businesses, and everyday workflows.",
         "isPartOf": {
           "@type": "WebSite",
@@ -57,7 +57,7 @@ function generateSchemaMarkup(tools: DirectoryTool[]) {
       {
         "@type": "ItemList",
         "name": "VCM Suite Tools Directory",
-        "description": "Complete list of free creator tools and utilities",
+        "description": "Complete list of free online tools and utilities",
         "numberOfItems": tools.length,
         "itemListElement": itemListElements
       },

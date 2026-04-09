@@ -15,15 +15,15 @@ const inter = Inter({ subsets: ["latin"] });
 const SUNSET_MODE = false;
 
 export const metadata: Metadata = {
-  title: "VCM Suite - Creator Store",
-  description: "Apps, downloads, templates, and creator resources from VCM Suite.",
+  title: "VCM Suite - Free Tools for Creators and Businesses",
+  description: "Free online tools, utilities, and workflow helpers from VCM Suite.",
   metadataBase: new URL(getSiteUrl()),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "VCM Suite - Creator Store",
-    description: "Apps, downloads, templates, and creator resources from VCM Suite.",
+    title: "VCM Suite - Free Tools for Creators and Businesses",
+    description: "Free online tools, utilities, and workflow helpers from VCM Suite.",
     url: "/",
     siteName: "VCM Suite",
     type: "website",

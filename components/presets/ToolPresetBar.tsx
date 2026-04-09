@@ -22,7 +22,7 @@ type ToolPresetBarProps<TPreset extends NamedPreset> = {
 };
 
 export function ToolPresetBar<TPreset extends NamedPreset>({
-  title = "Preset Saving (Subscriber Feature)",
+  title = "Preset Saving",
   presetName,
   onPresetNameChange,
   onSave,
@@ -31,7 +31,7 @@ export function ToolPresetBar<TPreset extends NamedPreset>({
   onApply,
   chipHoverClassName = "hover:border-orange-500 hover:text-orange-700",
   canSave,
-  lockedMessage = "Subscribe to unlock preset saving.",
+  lockedMessage = "Turn on preset saving from your account plan.",
 }: ToolPresetBarProps<TPreset>) {
   const pathname = usePathname();
   const [resolvedCanSave, setResolvedCanSave] = useState<boolean>(canSave ?? false);
@@ -124,8 +124,8 @@ export function ToolPresetBar<TPreset extends NamedPreset>({
       </div>
       {!resolvedCanSave && (
         <p className="text-xs text-gray-500 mt-2">
-          {usageHint || lockedMessage} <a href="/pricing" className="text-orange-600 hover:text-orange-700">Upgrade</a>
-          <span className="block mt-1 text-[11px] text-amber-700">Close tab = presets are lost unless saved.</span>
+          {usageHint || lockedMessage} <a href="/pricing" className="text-orange-600 hover:text-orange-700">See plans</a>
+          <span className="block mt-1 text-[11px] text-amber-700">Close tab = presets are only kept locally unless saved.</span>
         </p>
       )}
       {presets.length > 0 && (

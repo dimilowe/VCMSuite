@@ -9,10 +9,25 @@ export default function SiteFooter() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-sm font-semibold text-gray-900">VCM Suite</p>
-            <p className="text-sm text-gray-600">Simple tools, courses, and resources for creators.</p>
+            <p className="text-sm text-gray-600">Free online tools for creators, businesses, and everyday work.</p>
           </div>
 
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-600">
+            <Link href="/tools" className="hover:text-orange-600 transition-colors">
+              Tools
+            </Link>
+            <Link href="/answers" className="hover:text-orange-600 transition-colors">
+              Answers
+            </Link>
+            <Link href="/ideas" className="hover:text-orange-600 transition-colors">
+              Ideas
+            </Link>
+            <Link href="/newsletter" className="hover:text-orange-600 transition-colors">
+              Magazine
+            </Link>
+            <Link href="/store" className="hover:text-orange-600 transition-colors">
+              Store
+            </Link>
             <Link href="/terms" className="hover:text-orange-600 transition-colors">
               Terms & Conditions
             </Link>

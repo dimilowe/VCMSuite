@@ -61,7 +61,7 @@ function generateSchemaMarkup(tools: ToolForDirectory[]) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Complete VCM Suite Tools List (A-Z)",
-    "description": "Alphabetically sorted list of all free creator tools",
+    "description": "Alphabetically sorted list of all free online tools",
     "numberOfItems": tools.length,
     "itemListElement": itemListElements
   };

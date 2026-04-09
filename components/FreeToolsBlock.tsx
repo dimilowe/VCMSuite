@@ -17,10 +17,10 @@ export async function FreeToolsBlock({ currentSlug }: FreeToolsBlockProps) {
   return (
     <section className="mt-16 gradient-border rounded-2xl p-8 text-center bg-white max-w-4xl mx-auto">
       <h2 className="text-2xl font-bold text-gradient mb-3">
-        Explore More Free Creator Tools
+        Explore More Free Tools
       </h2>
       <p className="text-gray-500 mb-6">
-        VCM Suite offers a complete ecosystem of free tools for content creators and entrepreneurs.
+        Keep moving through the directory and open another tool while you are here.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         {limited.map((tool) => (
@@ -33,10 +33,10 @@ export async function FreeToolsBlock({ currentSlug }: FreeToolsBlockProps) {
           </Link>
         ))}
         <Link
-          href="/vcm-os"
+          href="/tools/all"
           className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors"
         >
-          Join VCM OS Waitlist →
+          Browse All Tools →
         </Link>
       </div>
     </section>

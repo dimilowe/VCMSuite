@@ -682,14 +682,14 @@ export default function AudioEffectTool({
           <Range label="Output Gain" min={0} max={2} step={0.01} value={settings.outputGain} onChange={(v) => setNum("outputGain", v)} />
 
           <ToolPresetBar
-            title="Preset Saving (Subscriber Feature)"
+            title="Preset Saving"
             presetName={presetName}
             onPresetNameChange={setPresetName}
             onSave={handleSavePreset}
             saving={savingPreset}
             presets={presets as PresetRecord[]}
             onApply={applyPreset}
-            lockedMessage="Subscribe to save reusable effect presets."
+            lockedMessage="Turn on saving to keep reusable effect presets."
           />
         </div>
 

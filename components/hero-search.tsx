@@ -108,10 +108,10 @@ const iconMap: Record<string, LucideIcon> = {
 const staticSuggestions = [
   { name: "VCM Answers", href: "/answers", icon: MessageCircleQuestion },
   { name: "Ideas Hub", href: "/ideas", icon: Rocket },
-  { name: "QR Social", href: "/products/qrsocial", icon: QrCode },
-  { name: "C-Score", href: "/products/cscorecals", icon: Flame },
+  { name: "Tools Directory", href: "/tools/all", icon: LayoutGrid },
+  { name: "Pricing", href: "/pricing", icon: QrCode },
   { name: "APE", href: "https://ape.vcm.fyi", icon: Zap },
-  { name: "Blog", href: "/blog", icon: Type },
+  { name: "Magazine", href: "/newsletter", icon: Type },
   { name: "Store", href: "/store", icon: Palette },
 ];
 
@@ -237,7 +237,7 @@ export function HeroSearch() {
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search tools, products, resources..."
+          placeholder="Search tools, answers, ideas, and workflows..."
           className="w-full pl-14 pr-16 py-5 text-base bg-white border-2 border-gray-200 rounded-full shadow-lg focus:outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100 transition-all"
         />
         <button 

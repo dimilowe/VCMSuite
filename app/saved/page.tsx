@@ -18,11 +18,11 @@ export default function SavedItemsPage() {
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-4">No saved items yet</h1>
           <p className="text-gray-600 mb-8">
-            Browse our products and save items you're interested in for later.
+            Browse the site and save anything you want to revisit later.
           </p>
           <Link href="/store">
             <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              Browse Products
+              Browse Store
             </Button>
           </Link>
         </div>

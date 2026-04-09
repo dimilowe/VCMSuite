@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import type { CloudId, EntitlementTier } from "@/lib/types/cloudEntitlements";
 import type { ToolCategory, ToolTag, EngineType, InputType, OutputType, SearchIntent } from "@/data/toolsRegistry";
 import { recordCacheMiss, recordCacheRequest } from "@/lib/ops/metrics";
+import { generatedToolRouteManifest } from "@/generated/toolRouteManifest";
 
 export interface DirectoryTool {
   id: string;
@@ -63,6 +64,7 @@ interface ToolRow {
 }
 
 const TOOLS_DIRECTORY_REVALIDATE_SECONDS = 30 * 60;
+const shouldBypassDirectoryCache = process.env.NODE_ENV !== "production";
 
 const DIRECTORY_TOOLS_SQL = `
   SELECT
@@ -184,10 +186,104 @@ function mapRowToDirectoryTool(row: ToolRow): DirectoryTool {
   };
 }
 
-export async function getToolsForDirectory(): Promise<DirectoryTool[]> {
+function mapGeneratedToolToDirectoryTool(
+  tool: (typeof generatedToolRouteManifest)[number]
+): DirectoryTool {
+  return {
+    id: tool.slug,
+    name: tool.name,
+    slug: tool.slug,
+    description: tool.description,
+    category: tool.category as ToolCategory,
+    cloud_ids: [],
+    required_tier: "free",
+    tags: [...tool.tags] as ToolTag[],
+    icon: tool.icon,
+    iconBg: tool.iconBg,
+    priority: tool.priority,
+    isNew: false,
+    isTrending: false,
+    isMBB: false,
+    engineType: tool.engineType as EngineType,
+    inputType: tool.inputType as InputType,
+    outputType: tool.outputType as OutputType,
+    relatedTools: [],
+    relatedArticles: [],
+  };
+}
+
+async function fetchDirectoryToolRows(): Promise<ToolRow[]> {
+  if (shouldBypassDirectoryCache) {
+    const result = await query(DIRECTORY_TOOLS_SQL);
+    return result.rows as ToolRow[];
+  }
+
   recordCacheRequest("directory-tool-rows");
-  const rows = await fetchDirectoryToolRowsCached();
-  return rows.map(mapRowToDirectoryTool);
+  return fetchDirectoryToolRowsCached();
+}
+
+async function fetchClusterToolRows(clusterSlug: string, toolSlugs?: string[]): Promise<ToolRow[]> {
+  const normalized = [...new Set(toolSlugs || [])].sort();
+  const toolSlugsKey = normalized.join(",");
+
+  if (shouldBypassDirectoryCache) {
+    let slugCondition = "";
+    const params: (string | string[])[] = [clusterSlug];
+    if (normalized.length > 0) {
+      slugCondition = "OR slug = ANY($2)";
+      params.push(normalized);
+    }
+
+    const result = await query(
+      `
+      SELECT
+        id, slug, name, description, category, 
+        COALESCE(required_clouds, '{}') as required_clouds,
+        COALESCE(required_tier, 'free') as required_tier,
+        tags, icon, icon_bg, priority,
+        is_new, is_trending, is_mbb,
+        engine, input_type, output_type,
+        related_tools, related_articles,
+        primary_keyword, secondary_keywords, search_intent,
+        pillar_slug, cluster,
+        recommended_tools, recommended_articles
+      FROM tools
+      WHERE (cluster = $1 OR pillar_slug = $1 ${slugCondition})
+        AND in_directory = true
+        AND deleted_at IS NULL
+        AND (status IS NULL OR status <> 'draft')
+      ORDER BY priority ASC NULLS LAST, name ASC
+      `,
+      params
+    );
+
+    return result.rows as ToolRow[];
+  }
+
+  recordCacheRequest("cluster-tool-rows");
+  return fetchClusterToolRowsCached(clusterSlug, toolSlugsKey);
+}
+
+export async function getToolsForDirectory(): Promise<DirectoryTool[]> {
+  const rows = await fetchDirectoryToolRows();
+  const routeToolMap = new Map<string, (typeof generatedToolRouteManifest)[number]>(
+    generatedToolRouteManifest.map((tool) => [tool.slug, tool])
+  );
+
+  const dbTools = rows
+    .map(mapRowToDirectoryTool)
+    .filter((tool) => routeToolMap.has(tool.slug));
+
+  const dbToolSlugs = new Set(dbTools.map((tool) => tool.slug));
+  const discoveredOnlyTools = generatedToolRouteManifest
+    .filter((tool) => !dbToolSlugs.has(tool.slug))
+    .map(mapGeneratedToolToDirectoryTool);
+
+  return [...dbTools, ...discoveredOnlyTools].sort((a, b) => {
+    const priorityDelta = (a.priority ?? 9999) - (b.priority ?? 9999);
+    if (priorityDelta !== 0) return priorityDelta;
+    return a.name.localeCompare(b.name);
+  });
 }
 
 export async function getToolsForSchema(): Promise<DirectoryTool[]> {
@@ -211,9 +307,6 @@ export async function getAllToolsForAdmin(): Promise<DirectoryTool[]> {
 }
 
 export async function getToolsForCluster(clusterSlug: string, toolSlugs?: string[]): Promise<DirectoryTool[]> {
-  recordCacheRequest("cluster-tool-rows");
-  const normalized = [...new Set(toolSlugs || [])].sort();
-  const toolSlugsKey = normalized.join(",");
-  const rows = await fetchClusterToolRowsCached(clusterSlug, toolSlugsKey);
+  const rows = await fetchClusterToolRows(clusterSlug, toolSlugs);
   return rows.map(mapRowToDirectoryTool);
 }
