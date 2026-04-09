@@ -27,7 +27,7 @@ const defaultTools = [
   { slug: "keyword-finder", title: "Keyword Finder", engine: "ai-analysis" },
   { slug: "reach-grabber-tool", title: "Reach Grabber", engine: "reach-grabber" },
   { slug: "ai-humanizer-free", title: "AI Humanizer", engine: "ai-analysis" },
-  { slug: "producer-tag-generator", title: "Producer Tag", engine: "producer-tag" },
+  { slug: "beat-tag-generator", title: "Producer Tag", engine: "producer-tag" },
   { slug: "ad-copy-analyzer", title: "Ad Copy Analyzer", engine: "ai-analysis" },
   { slug: "summarizer", title: "AI Summarizer", engine: "ai-analysis" },
   { slug: "emoji-combos", title: "Emoji Combos", engine: "community" },

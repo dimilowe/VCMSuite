@@ -201,8 +201,8 @@ const tools = [
   { 
     name: "Producer Tag Generator", 
     description: "Create custom AI voice tags for your beats and instrumentals.",
-    slug: "producer-tag-generator",
-    href: "/tools/producer-tag-generator",
+    slug: "beat-tag-generator",
+    href: "/tools/beat-tag-generator",
     category: "Audio",
     engine: "ai-generate"
   },

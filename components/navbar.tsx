@@ -51,7 +51,7 @@ const resourceCategories: ResourceCategory[] = [
       { label: "Logo Generator", href: "/tools/logo-generator", description: "AI-powered logo maker", icon: Palette, iconBg: "bg-pink-500" },
       { label: "AI Humanizer", href: "/tools/ai-humanizer-free", description: "Detect & humanize AI text", icon: Bot, iconBg: "bg-indigo-500" },
       { label: "AI Summarizer", href: "/tools/summarizer", description: "Summarize any text instantly", icon: Zap, iconBg: "bg-yellow-500" },
-      { label: "Producer Tags", href: "/tools/producer-tag-generator", description: "AI voice tags for beats", icon: Mic, iconBg: "bg-green-500" },
+      { label: "Producer Tags", href: "/tools/beat-tag-generator", description: "AI voice tags for beats", icon: Mic, iconBg: "bg-green-500" },
     ]
   },
   {

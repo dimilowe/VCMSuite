@@ -65,6 +65,7 @@ interface ToolRow {
 
 const TOOLS_DIRECTORY_REVALIDATE_SECONDS = 30 * 60;
 const shouldBypassDirectoryCache = process.env.NODE_ENV !== "production";
+const HIDDEN_DIRECTORY_SLUGS = new Set(["producer-tag-generator"]);
 
 const DIRECTORY_TOOLS_SQL = `
   SELECT
@@ -267,16 +268,18 @@ async function fetchClusterToolRows(clusterSlug: string, toolSlugs?: string[]): 
 export async function getToolsForDirectory(): Promise<DirectoryTool[]> {
   const rows = await fetchDirectoryToolRows();
   const routeToolMap = new Map<string, (typeof generatedToolRouteManifest)[number]>(
-    generatedToolRouteManifest.map((tool) => [tool.slug, tool])
+    generatedToolRouteManifest
+      .filter((tool) => !HIDDEN_DIRECTORY_SLUGS.has(tool.slug))
+      .map((tool) => [tool.slug, tool])
   );
 
   const dbTools = rows
     .map(mapRowToDirectoryTool)
-    .filter((tool) => routeToolMap.has(tool.slug));
+    .filter((tool) => !HIDDEN_DIRECTORY_SLUGS.has(tool.slug) && routeToolMap.has(tool.slug));
 
   const dbToolSlugs = new Set(dbTools.map((tool) => tool.slug));
   const discoveredOnlyTools = generatedToolRouteManifest
-    .filter((tool) => !dbToolSlugs.has(tool.slug))
+    .filter((tool) => !HIDDEN_DIRECTORY_SLUGS.has(tool.slug) && !dbToolSlugs.has(tool.slug))
     .map(mapGeneratedToolToDirectoryTool);
 
   return [...dbTools, ...discoveredOnlyTools].sort((a, b) => {

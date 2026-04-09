@@ -277,6 +277,21 @@ export const generatedToolRouteManifest = [
     "outputType": "download"
   },
   {
+    "slug": "beat-tag-generator",
+    "name": "Producer Tag Generator",
+    "description": "Generate custom producer tags for your music. Add professional vocal tags to your beats with multiple voice options and customizable settings.",
+    "category": "creator",
+    "tags": [
+      "creator"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-amber-500",
+    "priority": 1018,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
     "slug": "bpm-finder",
     "name": "BPM Finder Online",
     "description": "Free BPM finder and tempo detector. Upload audio (WAV/MP3/M4A) and get the most likely BPM plus half-time and double-time options with confidence scoring. No login required. Processed entirely in your browser.",
@@ -286,7 +301,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-slate-500",
-    "priority": 1018,
+    "priority": 1019,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -301,7 +316,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1019,
+    "priority": 1020,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -316,7 +331,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-emerald-500",
-    "priority": 1020,
+    "priority": 1021,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -331,7 +346,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1021,
+    "priority": 1022,
     "engineType": "standalone",
     "inputType": "url",
     "outputType": "interactive"
@@ -346,7 +361,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1022,
+    "priority": 1023,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -361,7 +376,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1023,
+    "priority": 1024,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -376,7 +391,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1024,
+    "priority": 1025,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -392,7 +407,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1025,
+    "priority": 1026,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -407,7 +422,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1026,
+    "priority": 1027,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -422,7 +437,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1027,
+    "priority": 1028,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -437,7 +452,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1028,
+    "priority": 1029,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -452,7 +467,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1029,
+    "priority": 1030,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -467,7 +482,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1030,
+    "priority": 1031,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -482,7 +497,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1031,
+    "priority": 1032,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -497,7 +512,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1032,
+    "priority": 1033,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -514,7 +529,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1033,
+    "priority": 1034,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -529,7 +544,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1034,
+    "priority": 1035,
     "engineType": "image-compress",
     "inputType": "image",
     "outputType": "download"
@@ -544,7 +559,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1035,
+    "priority": 1036,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "interactive"
@@ -559,7 +574,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1036,
+    "priority": 1037,
     "engineType": "image-convert",
     "inputType": "image",
     "outputType": "interactive"
@@ -574,7 +589,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1037,
+    "priority": 1038,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "display"
@@ -589,7 +604,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "LayoutGrid",
     "iconBg": "bg-amber-500",
-    "priority": 1038,
+    "priority": 1039,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
@@ -604,7 +619,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1039,
+    "priority": 1040,
     "engineType": "image-compress",
     "inputType": "image",
     "outputType": "download"
@@ -620,7 +635,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1040,
+    "priority": 1041,
     "engineType": "ai-generate",
     "inputType": "image",
     "outputType": "interactive"
@@ -635,7 +650,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1041,
+    "priority": 1042,
     "engineType": "ai-analysis",
     "inputType": "none",
     "outputType": "analysis"
@@ -650,7 +665,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1042,
+    "priority": 1043,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -666,7 +681,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1043,
+    "priority": 1044,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -681,7 +696,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1044,
+    "priority": 1045,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
@@ -696,7 +711,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-slate-500",
-    "priority": 1045,
+    "priority": 1046,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -711,7 +726,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-orange-500",
-    "priority": 1046,
+    "priority": 1047,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -726,7 +741,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1047,
+    "priority": 1048,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
@@ -741,7 +756,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1048,
+    "priority": 1049,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -756,7 +771,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-slate-500",
-    "priority": 1049,
+    "priority": 1050,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -771,7 +786,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1050,
+    "priority": 1051,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -786,7 +801,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-sky-500",
-    "priority": 1051,
+    "priority": 1052,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -801,7 +816,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1052,
+    "priority": 1053,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -816,7 +831,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1053,
+    "priority": 1054,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "interactive"
@@ -831,7 +846,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1054,
+    "priority": 1055,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "download"
@@ -846,7 +861,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1055,
+    "priority": 1056,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "download"
@@ -861,7 +876,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1056,
+    "priority": 1057,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "interactive"
@@ -876,7 +891,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-orange-500",
-    "priority": 1057,
+    "priority": 1058,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -891,7 +906,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1058,
+    "priority": 1059,
     "engineType": "price-engine",
     "inputType": "url",
     "outputType": "analysis"
@@ -906,7 +921,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1059,
+    "priority": 1060,
     "engineType": "ai-generate",
     "inputType": "file",
     "outputType": "interactive"
@@ -921,7 +936,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1060,
+    "priority": 1061,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -936,7 +951,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "LayoutGrid",
     "iconBg": "bg-amber-500",
-    "priority": 1061,
+    "priority": 1062,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -951,7 +966,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1062,
+    "priority": 1063,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -966,7 +981,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1063,
+    "priority": 1064,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -982,7 +997,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1064,
+    "priority": 1065,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "interactive"
@@ -997,7 +1012,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1065,
+    "priority": 1066,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -1013,7 +1028,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1066,
+    "priority": 1067,
     "engineType": "ai-generate",
     "inputType": "text",
     "outputType": "interactive"
@@ -1028,7 +1043,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1067,
+    "priority": 1068,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1044,7 +1059,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1068,
+    "priority": 1069,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -1059,7 +1074,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Video",
     "iconBg": "bg-amber-500",
-    "priority": 1069,
+    "priority": 1070,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1074,7 +1089,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1070,
+    "priority": 1071,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "download"
@@ -1089,7 +1104,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Video",
     "iconBg": "bg-amber-500",
-    "priority": 1071,
+    "priority": 1072,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "download"
@@ -1104,7 +1119,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-violet-500",
-    "priority": 1072,
+    "priority": 1073,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1119,7 +1134,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1073,
+    "priority": 1074,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1134,7 +1149,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1074,
+    "priority": 1075,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1150,7 +1165,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1075,
+    "priority": 1076,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1165,7 +1180,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-slate-500",
-    "priority": 1076,
+    "priority": 1077,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1180,7 +1195,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1077,
+    "priority": 1078,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "download"
@@ -1195,7 +1210,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1078,
+    "priority": 1079,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1210,7 +1225,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1079,
+    "priority": 1080,
     "engineType": "image-convert",
     "inputType": "image",
     "outputType": "interactive"
@@ -1225,7 +1240,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-violet-500",
-    "priority": 1080,
+    "priority": 1081,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1242,7 +1257,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1081,
+    "priority": 1082,
     "engineType": "ai-analysis",
     "inputType": "none",
     "outputType": "analysis"
@@ -1259,7 +1274,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1082,
+    "priority": 1083,
     "engineType": "ai-analysis",
     "inputType": "image",
     "outputType": "analysis"
@@ -1275,7 +1290,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1083,
+    "priority": 1084,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "download"
@@ -1292,7 +1307,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1084,
+    "priority": 1085,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "display"
@@ -1307,7 +1322,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1085,
+    "priority": 1086,
     "engineType": "zip",
     "inputType": "none",
     "outputType": "download"
@@ -1322,7 +1337,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1086,
+    "priority": 1087,
     "engineType": "zip",
     "inputType": "none",
     "outputType": "download"

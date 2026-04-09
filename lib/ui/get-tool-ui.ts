@@ -86,6 +86,7 @@ const TOOL_ICON_MAP: Record<string, { iconKey: IconKey; bg: string }> = {
   "reach-grabber-tool": { iconKey: "target", bg: "bg-red-400" },
   "ai-humanizer-free": { iconKey: "palette", bg: "bg-indigo-500" },
   "producer-tag-generator": { iconKey: "music", bg: "bg-purple-600" },
+  "beat-tag-generator": { iconKey: "music", bg: "bg-purple-600" },
   "ad-copy-analyzer": { iconKey: "barChart", bg: "bg-sky-600" },
   "internal-link-seo-audit": { iconKey: "globe", bg: "bg-lime-500" },
   "summarizer": { iconKey: "list", bg: "bg-slate-500" },
