@@ -28,6 +28,7 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
     closeUpgradeModal,
     setUserTier,
     setCloudEntitlements,
+    openUpgradeModal,
   } = useUIStore();
   const [resolvedTier, setResolvedTier] = useState<UserTier>(currentTier);
 
@@ -62,6 +63,39 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
     
     fetchCloudEntitlements();
   }, [currentTier, setCloudEntitlements, setUserTier]);
+
+  useEffect(() => {
+    if (resolvedTier !== 'free') return;
+
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented) return;
+
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref) return;
+
+      const url = new URL(rawHref, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+
+      const isCleanExportDownload =
+        anchor.dataset.cleanExport === 'true' ||
+        /^\/api\/tools\/[^/]+\/download$/.test(url.pathname) ||
+        /^\/api\/image-download\//.test(url.pathname) ||
+        /^\/api\/gif-download\//.test(url.pathname) ||
+        /^\/api\/producer-tag\/download\//.test(url.pathname);
+
+      if (!isCleanExportDownload) return;
+
+      event.preventDefault();
+      openUpgradeModal('exports', 'starter');
+    };
+
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [openUpgradeModal, resolvedTier]);
 
   const handleAuthSuccess = (userId: string) => {
     closeAuthModal();

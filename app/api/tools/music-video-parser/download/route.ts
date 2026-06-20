@@ -3,11 +3,17 @@ import { gateToolForRequest } from "@/lib/entitlements/withToolGate";
 import { getJob } from "@/lib/toolJobs/toolJobs";
 import { getObjectBuffer } from "@/lib/objectStorage/client";
 import { TOOL_SLUG } from "@/lib/musicVideoParser/constants";
+import { requireCleanExportAccess } from "@/lib/export/applyExportPolicy";
 
 export async function GET(request: NextRequest) {
   const gateResult = await gateToolForRequest(TOOL_SLUG);
   if (!gateResult.allowed) {
     return gateResult.response;
+  }
+
+  const exportGate = await requireCleanExportAccess();
+  if (exportGate) {
+    return exportGate;
   }
 
   try {

@@ -32,7 +32,7 @@ const GLOBAL_PLAN: Plan = {
     "Build modular workstation layouts with drag-and-drop widgets",
     "Save presets for tools",
     "Save outputs to Workspace",
-    "Export clean files without VCM watermark",
+    "Download clean files",
     "Works across all clouds and tools",
     "Cancel anytime",
   ],
@@ -52,7 +52,7 @@ const VALUE_STACK = [
   {
     title: "Turn free exports into a growth loop",
     detail:
-      "Free users can export with VCM watermark; subscribers remove watermark for clean client-ready deliverables.",
+      "Free users can preview tool outputs; subscribers download clean client-ready deliverables.",
   },
 ];
 
@@ -60,8 +60,8 @@ const COMPARISON_ROWS = [
   { label: "Use all tools", free: "Yes", pro: "Yes" },
   { label: "Use Image/PDF/Audio Workstations", free: "Yes", pro: "Yes" },
   { label: "Modular widget editing", free: "Yes", pro: "Yes" },
-  { label: "Export with VCM watermark", free: "Yes", pro: "Yes" },
-  { label: "Export clean (no watermark)", free: "No", pro: "Yes" },
+  { label: "Preview generated outputs", free: "Yes", pro: "Yes" },
+  { label: "Download clean files", free: "No", pro: "Yes" },
   { label: "Save tool presets", free: "No", pro: "Yes" },
   { label: "Save outputs to Workspace", free: "No", pro: "Yes" },
   { label: "Access from any device after login", free: "Limited", pro: "Yes" },
@@ -71,7 +71,7 @@ const COMPARISON_ROWS = [
 const FAQS = [
   {
     q: "Do I need this to use the tools?",
-    a: "No. Tools and workstations remain free to use. Subscription unlocks saved systems and clean exports.",
+    a: "No. Tools and workstations remain free to use and preview. Subscription unlocks saved systems and clean downloads.",
   },
   {
     q: "What happens if I cancel?",
@@ -79,7 +79,7 @@ const FAQS = [
   },
   {
     q: "What is the biggest subscriber unlock?",
-    a: "Removing watermarks on exports, plus saving presets and workspace outputs for repeatable production.",
+    a: "Downloading clean files, plus saving presets and workspace outputs for repeatable production.",
   },
 ];
 
@@ -97,7 +97,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "Clean export without watermark is what made this subscription worth it for client work.",
+      "Clean downloads are what made this subscription worth it for client work.",
     role: "Freelancer",
   },
   {
@@ -250,7 +250,7 @@ function PricingPageContent() {
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-zinc-900">Simple pricing. Clear value.</h1>
           <p className="mt-4 text-xl text-zinc-600 max-w-2xl mx-auto">
-            Free users can use tools, workstations, and watermarked exports. Subscribers unlock clean exports and saving.
+            Free users can use tools, workstations, and previews. Subscribers unlock clean downloads and saving.
           </p>
         </div>
 
@@ -335,7 +335,7 @@ function PricingPageContent() {
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">Freelancers & agencies</p>
-              <p className="text-sm text-zinc-600 mt-2">You need clean, non-watermarked exports and reusable setup for client delivery.</p>
+              <p className="text-sm text-zinc-600 mt-2">You need clean downloads and reusable setup for client delivery.</p>
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">System builders</p>
@@ -359,7 +359,7 @@ function PricingPageContent() {
         <section className="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
           <h3 className="text-2xl font-bold text-zinc-900">If you use tools weekly, this pays for itself</h3>
           <p className="mt-2 text-zinc-700">
-            Free users get creation and watermarked sharing. Subscribers get clean exports, saved presets, and saved workspace outputs.
+            Free users get creation and previews. Subscribers get clean downloads, saved presets, and saved workspace outputs.
           </p>
           <button
             onClick={handleSubscribe}

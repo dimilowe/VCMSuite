@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readFile, unlink, readdir } from 'fs/promises';
 import path from 'path';
-import { applyExportPolicy } from '@/lib/export/applyExportPolicy';
+import { applyExportPolicy, requireCleanExportAccess } from '@/lib/export/applyExportPolicy';
 import { getCurrentUserWithTier } from '@/lib/pricing/getCurrentUserWithTier';
 
 const UPLOAD_DIR = '/tmp/image-uploads';
@@ -20,14 +20,12 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    // Export gating - check auth and tier
-    const user = await getCurrentUserWithTier();
-    if (!user) {
-      return new Response(
-        JSON.stringify({ error: 'AUTH_REQUIRED', message: 'Log in to export your files.' }),
-        { status: 401, headers: { 'Content-Type': 'application/json' } }
-      );
+    const exportGate = await requireCleanExportAccess();
+    if (exportGate) {
+      return exportGate;
     }
+
+    const user = await getCurrentUserWithTier();
 
     const { id } = await context.params;
 

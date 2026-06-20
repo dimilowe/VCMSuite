@@ -1,4 +1,5 @@
 import { canExportFullRes, shouldWatermarkExports } from '../pricing/permissions';
+import { getCurrentUserWithTier } from '../pricing/getCurrentUserWithTier';
 
 type UserLike = { subscription_tier?: string | null } | null | undefined;
 
@@ -43,6 +44,27 @@ export function createExportErrorResponse(reason: string): Response {
     { 
       status: 403, 
       headers: { 'Content-Type': 'application/json' } 
+    }
+  );
+}
+
+export async function requireCleanExportAccess(): Promise<Response | null> {
+  const user = await getCurrentUserWithTier();
+  if (user?.isAdmin || canExportFullRes(user)) {
+    return null;
+  }
+
+  return new Response(
+    JSON.stringify({
+      ok: false,
+      error: 'UPGRADE_REQUIRED',
+      message: 'Preview is free. Subscribe to download clean, client-ready files.',
+      feature: 'exports',
+      requiredTier: 'starter',
+    }),
+    {
+      status: 403,
+      headers: { 'Content-Type': 'application/json' },
     }
   );
 }

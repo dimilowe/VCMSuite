@@ -3,6 +3,7 @@ import { gateToolForRequest } from "@/lib/entitlements/withToolGate";
 import { getJob } from "@/lib/toolJobs/toolJobs";
 import { TOOL_SLUG } from "@/lib/verticalBlurFill/constants";
 import { Client } from "@replit/object-storage";
+import { requireCleanExportAccess } from "@/lib/export/applyExportPolicy";
 
 const storageClient = new Client();
 
@@ -10,6 +11,11 @@ export async function GET(req: NextRequest) {
   const gateResult = await gateToolForRequest(TOOL_SLUG);
   if (!gateResult.allowed) {
     return gateResult.response;
+  }
+
+  const exportGate = await requireCleanExportAccess();
+  if (exportGate) {
+    return exportGate;
   }
 
   const jobId = req.nextUrl.searchParams.get("jobId");

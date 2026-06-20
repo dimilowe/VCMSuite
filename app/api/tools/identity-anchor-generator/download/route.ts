@@ -3,6 +3,7 @@ import { gateToolForRequest } from "@/lib/entitlements/withToolGate";
 import { TOOL_SLUG } from "@/lib/identityAnchor/types";
 import { loadManifest } from "@/lib/identityAnchor/manifest";
 import { Client } from "@replit/object-storage";
+import { requireCleanExportAccess } from "@/lib/export/applyExportPolicy";
 
 const client = new Client();
 
@@ -12,6 +13,11 @@ export async function GET(req: NextRequest) {
   const gateResult = await gateToolForRequest(TOOL_SLUG);
   if (!gateResult.allowed) {
     return gateResult.response;
+  }
+
+  const exportGate = await requireCleanExportAccess();
+  if (exportGate) {
+    return exportGate;
   }
 
   try {

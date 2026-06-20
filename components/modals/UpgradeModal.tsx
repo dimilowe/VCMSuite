@@ -18,7 +18,7 @@ const TIER_BENEFITS: Record<'starter' | 'basic' | 'pro', { icon: React.ReactNode
   starter: {
     icon: <Zap className="w-6 h-6 text-white" />,
     items: [
-      'Full-resolution exports (no watermark)',
+      'Clean client-ready downloads',
       'Limited memory for recent work',
       'Single-step heavy tools',
       'Up to 3 workflows per day',
@@ -56,7 +56,7 @@ const FEATURE_LABELS: Record<string, string> = {
   ai: 'AI Tools',
   heavyTools: 'Heavy Processing Tools',
   workflows: 'Workflow Builder',
-  exports: 'Full Resolution Exports',
+  exports: 'Clean Downloads',
   memory: 'Memory & History',
 };
 

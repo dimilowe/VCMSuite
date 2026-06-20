@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { readFile, stat, unlink } from 'fs/promises';
 import { existsSync } from 'fs';
 import path from 'path';
+import { requireCleanExportAccess } from '@/lib/export/applyExportPolicy';
 
 const OUTPUT_DIR = '/tmp/producer-tag-output';
 export const runtime = 'nodejs';
@@ -11,6 +12,11 @@ export async function GET(
   { params }: { params: Promise<{ filename: string }> }
 ) {
   try {
+    const exportGate = await requireCleanExportAccess();
+    if (exportGate) {
+      return exportGate;
+    }
+
     const { filename } = await params;
 
     const safePattern = /^output_[a-zA-Z0-9_-]+\.mp3$/;

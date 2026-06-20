@@ -3,11 +3,17 @@ import { gateToolForRequest } from "@/lib/entitlements/withToolGate";
 import { getJob } from "@/lib/toolJobs/toolJobs";
 import { getClient } from "@/lib/objectStorage/client";
 import { TOOL_SLUG } from "@/lib/videoAssembler/constants";
+import { requireCleanExportAccess } from "@/lib/export/applyExportPolicy";
 
 export async function GET(req: NextRequest) {
   const gateResult = await gateToolForRequest(TOOL_SLUG);
   if (!gateResult.allowed) {
     return gateResult.response;
+  }
+
+  const exportGate = await requireCleanExportAccess();
+  if (exportGate) {
+    return exportGate;
   }
 
   const jobId = req.nextUrl.searchParams.get("jobId");

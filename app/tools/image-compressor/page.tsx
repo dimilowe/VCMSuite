@@ -9,6 +9,7 @@ import { useToolPresets, type ToolPresetRecord } from '@/lib/hooks/useToolPreset
 import { ToolPresetBar } from '@/components/presets/ToolPresetBar';
 import { TOOL_QUICK_IMPORT_EVENT, type ToolQuickImportDetail } from '@/lib/workspace/toolQuickImport';
 import { fileFromWorkspaceDrag } from '@/lib/workspace/workspaceDragImport';
+import { useUIStore } from '@/lib/state/uiStore';
 
 type CompressionLevel = 'light' | 'balanced' | 'max';
 
@@ -63,6 +64,7 @@ export default function ImageCompressorPage() {
   const [error, setError] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [presetName, setPresetName] = useState('');
+  const { userTier, openUpgradeModal } = useUIStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { presets, savingPreset, savePreset } = useToolPresets<ImageCompressorPresetJson>({
     toolId: 'image-compressor',
@@ -309,6 +311,10 @@ export default function ImageCompressorPage() {
 
   const handleDownload = () => {
     if (!result) return;
+    if (userTier === 'free') {
+      openUpgradeModal('exports', 'starter');
+      return;
+    }
     window.location.href = `/api/image-download/${result.jobId}`;
   };
 

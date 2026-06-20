@@ -3,6 +3,7 @@ import { gateToolForRequest } from "@/lib/entitlements/withToolGate";
 import { TOOL_SLUG } from "@/lib/motionCompiler/constants";
 import { loadManifest } from "@/lib/motionCompiler/manifest";
 import { downloadFinalVideo } from "@/lib/motionCompiler/stitch";
+import { requireCleanExportAccess } from "@/lib/export/applyExportPolicy";
 
 export const runtime = "nodejs";
 
@@ -10,6 +11,11 @@ export async function GET(req: NextRequest) {
   const gateResult = await gateToolForRequest(TOOL_SLUG);
   if (!gateResult.allowed) {
     return gateResult.response;
+  }
+
+  const exportGate = await requireCleanExportAccess();
+  if (exportGate) {
+    return exportGate;
   }
 
   try {
