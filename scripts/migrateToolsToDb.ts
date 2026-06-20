@@ -49,6 +49,8 @@ export async function migrateToolsToDatabase(): Promise<{
         recommendedArticles: tool.recommendedArticles || undefined,
         relatedTools: tool.relatedTools || undefined,
         relatedArticles: tool.relatedArticles || undefined,
+        requiredClouds: tool.cloud_ids,
+        requiredTier: tool.required_tier,
         source: 'legacy',
       };
 
