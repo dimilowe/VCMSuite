@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import RasterToSvgWorkspace from "@/components/tools/RasterToSvgWorkspace";
+import DedicatedToolSeo from "@/components/tools/DedicatedToolSeo";
+
+export const metadata: Metadata = { title: "JPG to SVG Converter Online | VCM Suite", description: "Place a JPG inside a standalone SVG document while preserving its exact pixel dimensions. Convert privately in your browser and download free.", alternates: { canonical: "/tools/jpg-to-svg" } };
+const faqs = [
+  { question: "Does this trace my JPG into vector paths?", answer: "No. It embeds the original JPG pixels inside an SVG document. This is useful when a workflow requires an SVG container, but it does not turn a photo into editable paths." },
+  { question: "Will the image become sharper when enlarged?", answer: "No. The SVG canvas scales, but the embedded JPG still has its original pixel resolution and can look soft when enlarged." },
+  { question: "Is my JPG uploaded?", answer: "No. Your browser reads the JPG and creates the SVG locally on your device." },
+];
+
+export default function Page() { return <main className="min-h-screen bg-gray-50"><section className="px-4 py-12"><div className="mx-auto max-w-4xl"><p className="font-semibold text-orange-600">Raster image packaging</p><h1 className="mt-2 text-4xl font-bold text-gray-900 md:text-5xl">JPG to SVG Converter</h1><p className="mt-4 text-lg leading-8 text-gray-600">Package a JPG photo inside a standards-based SVG file without recompressing or changing its pixel dimensions.</p><div className="mt-8"><RasterToSvgWorkspace inputLabel="JPG" accept=".jpg,.jpeg,image/jpeg" mimeTypes={["image/jpeg"]} /></div></div></section><DedicatedToolSeo name="JPG to SVG converter" summary="This converter creates a self-contained SVG wrapper around your original JPG. It solves file-format compatibility needs while keeping the raster image intact." steps={["Choose a JPG or JPEG image up to 25 MB.", "Create an SVG at the image's original dimensions.", "Download the self-contained SVG file."]} details={["The JPG data is embedded directly, so the SVG does not depend on an external image URL.", "This is raster-in-SVG conversion, not automatic vector tracing or path creation."]} faqs={faqs} related={[{ href: "/tools/png-to-svg", label: "PNG to SVG" }, { href: "/tools/svg-to-png", label: "SVG to PNG" }, { href: "/tools/jpg-to-png", label: "JPG to PNG" }]} /></main>; }

@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import ImageCanvasWorkspace from "@/components/tools/ImageCanvasWorkspace";
+import DedicatedToolSeo from "@/components/tools/DedicatedToolSeo";
+
+export const metadata: Metadata = { title: "Flip Image Horizontally Online Free | VCM Suite", description: "Flip an image horizontally to create a mirror image online. Preview and download a private PNG with no upload, account, or watermark.", alternates: { canonical: "/tools/flip-image" } };
+const faqs = [
+  { question: "Does flipping reduce image resolution?", answer: "No. The output canvas uses the original pixel dimensions and only reverses their horizontal position." },
+  { question: "Is flipping the same as rotating?", answer: "No. A horizontal flip mirrors left and right, while rotation turns the entire image around its center." },
+  { question: "Is my photo uploaded?", answer: "No. Your browser decodes, flips, and exports the image locally." },
+];
+
+export default function FlipImagePage() {
+  return <main className="min-h-screen bg-gray-50"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Flip Image Online", applicationCategory: "MultimediaApplication", operatingSystem: "Web browser", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} /><section className="px-4 py-12 md:py-16"><div className="mx-auto max-w-4xl"><p className="font-semibold text-orange-600">Private image mirror tool</p><h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">Flip Image Horizontally</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-gray-600">Mirror a photo from left to right while retaining its original pixel dimensions. Preview the result and download a clean PNG.</p><div className="mt-8"><ImageCanvasWorkspace mode="flip-horizontal" acceptLabel="JPG, PNG, WEBP, GIF, and browser-supported images" downloadName="flipped-image.png" /></div></div></section><DedicatedToolSeo name="image flipper" summary="A horizontal flip creates a mirror image by reversing every pixel from left to right. It is useful for changing visual direction, correcting mirrored captures, and balancing layouts." steps={["Choose or drop an image from your device.", "Review the automatically generated mirror preview.", "Download the full-resolution flipped PNG."]} details={["The tool retains the source width and height. It does not crop, stretch, or send the file to a remote image processor.", "Text and logos will also be mirrored. If those elements need to remain readable, flip the background before adding them in your design application."]} faqs={faqs} related={[{ href: "/tools/grayscale-image", label: "Grayscale Image" }, { href: "/tools/circle-crop-image", label: "Circle Crop Image" }, { href: "/tools/image-compressor", label: "Image Compressor" }]} /></main>;
+}

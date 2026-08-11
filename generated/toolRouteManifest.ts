@@ -17,6 +17,81 @@ export const generatedToolRouteManifest = [
     "outputType": "interactive"
   },
   {
+    "slug": "aac-to-flac",
+    "name": "Aac To Flac",
+    "description": "Open the Aac To Flac tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1001,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "aac-to-m4r",
+    "name": "Aac To M4r",
+    "description": "Open the Aac To M4r tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1002,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "aac-to-mp3",
+    "name": "Aac To MP3",
+    "description": "Open the Aac To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1003,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "aac-to-mp4",
+    "name": "Aac To MP4",
+    "description": "Open the Aac To MP4 tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1004,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "aac-to-wav",
+    "name": "Aac To WAV",
+    "description": "Open the Aac To WAV tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1005,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
     "slug": "ad-copy-analyzer",
     "name": "Ad Copy Analyzer",
     "description": "Analyze and improve your ad copy with AI-powered insights. Get detailed scoring, diagnosis, and rewrite suggestions for better performing ads.",
@@ -26,10 +101,101 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Search",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1001,
+    "priority": 1006,
     "engineType": "ai-analysis",
     "inputType": "none",
     "outputType": "analysis"
+  },
+  {
+    "slug": "add-image-border",
+    "name": "Add Image Border",
+    "description": "Open the Add Image Border tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1007,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "add-image-overlay",
+    "name": "Add Image Overlay",
+    "description": "Open the Add Image Overlay tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1008,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "add-image-to-pdf",
+    "name": "Add Image To PDF",
+    "description": "Open the Add Image To PDF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "file"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1009,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "add-pages-to-pdf",
+    "name": "Add Pages To PDF",
+    "description": "Open the Add Pages To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1010,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "add-subtitles",
+    "name": "Add Subtitles",
+    "description": "Open the Add Subtitles tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1011,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "add-text-to-pdf",
+    "name": "Add Text To PDF",
+    "description": "Open the Add Text To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1012,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "affirmation-about-self-love",
@@ -41,10 +207,25 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1002,
+    "priority": 1013,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "display"
+  },
+  {
+    "slug": "ai-art-generator",
+    "name": "AI Art Generator",
+    "description": "Open the AI Art Generator tool on VCM Suite.",
+    "category": "ai",
+    "tags": [
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-fuchsia-500",
+    "priority": 1014,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "ai-humanizer-free",
@@ -56,9 +237,40 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Search",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1003,
+    "priority": 1015,
     "engineType": "ai-generate",
     "inputType": "text",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "ai-image-generator",
+    "name": "AI Image Generator",
+    "description": "Open the AI Image Generator tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "ai"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1016,
+    "engineType": "ai-generate",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "ai-rephraser",
+    "name": "AI Rephraser",
+    "description": "Open the AI Rephraser tool on VCM Suite.",
+    "category": "ai",
+    "tags": [
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-fuchsia-500",
+    "priority": 1017,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -72,9 +284,26 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1004,
+    "priority": 1018,
     "engineType": "standalone",
     "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "ai-twitter-generator",
+    "name": "AI Twitter Generator",
+    "description": "Open the AI Twitter Generator tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "social",
+      "ai"
+    ],
+    "icon": "Twitter",
+    "iconBg": "bg-sky-500",
+    "priority": 1019,
+    "engineType": "ai-generate",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -90,7 +319,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1005,
+    "priority": 1020,
     "engineType": "ai-generate",
     "inputType": "image",
     "outputType": "interactive"
@@ -105,7 +334,67 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-emerald-500",
-    "priority": 1006,
+    "priority": 1021,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "annotate-pdf",
+    "name": "Annotate PDF",
+    "description": "Open the Annotate PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1022,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "article-generator",
+    "name": "Article Generator",
+    "description": "Open the Article Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1023,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "article-rewriter",
+    "name": "Article Rewriter",
+    "description": "Open the Article Rewriter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1024,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "article-writer",
+    "name": "Article Writer",
+    "description": "Open the Article Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1025,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -120,7 +409,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1007,
+    "priority": 1026,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -135,7 +424,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1008,
+    "priority": 1027,
     "engineType": "image-compress",
     "inputType": "file",
     "outputType": "download"
@@ -150,7 +439,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1009,
+    "priority": 1028,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -166,7 +455,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1010,
+    "priority": 1029,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -181,7 +470,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1011,
+    "priority": 1030,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -196,7 +485,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1012,
+    "priority": 1031,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -211,7 +500,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1013,
+    "priority": 1032,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -226,7 +515,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1014,
+    "priority": 1033,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -241,7 +530,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1015,
+    "priority": 1034,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -256,7 +545,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1016,
+    "priority": 1035,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -271,10 +560,100 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-slate-500",
-    "priority": 1017,
+    "priority": 1036,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "download"
+  },
+  {
+    "slug": "audio-to-text",
+    "name": "Audio To Text",
+    "description": "Open the Audio To Text tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator"
+    ],
+    "icon": "Music",
+    "iconBg": "bg-amber-500",
+    "priority": 1037,
+    "engineType": "standalone",
+    "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "avi-to-gif",
+    "name": "Avi To GIF",
+    "description": "Open the Avi To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1038,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "avi-to-mkv",
+    "name": "Avi To Mkv",
+    "description": "Open the Avi To Mkv tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1039,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "avi-to-mov",
+    "name": "Avi To Mov",
+    "description": "Open the Avi To Mov tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1040,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "avi-to-mp3",
+    "name": "Avi To MP3",
+    "description": "Open the Avi To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1041,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "avi-to-mp4",
+    "name": "Avi To MP4",
+    "description": "Open the Avi To MP4 tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1042,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "beat-tag-generator",
@@ -286,10 +665,40 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1018,
+    "priority": 1043,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
+  },
+  {
+    "slug": "blog-outline",
+    "name": "Blog Outline",
+    "description": "Open the Blog Outline tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1044,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "blur-image-background",
+    "name": "Blur Image Background",
+    "description": "Open the Blur Image Background tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1045,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "download"
   },
   {
     "slug": "bpm-finder",
@@ -301,7 +710,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-slate-500",
-    "priority": 1019,
+    "priority": 1046,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -316,7 +725,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1020,
+    "priority": 1047,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -331,8 +740,53 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-emerald-500",
-    "priority": 1021,
+    "priority": 1048,
     "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "business-name-generator",
+    "name": "Business Name Generator",
+    "description": "Open the Business Name Generator tool on VCM Suite.",
+    "category": "business",
+    "tags": [
+      "business"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-emerald-500",
+    "priority": 1049,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "business-plan-generator",
+    "name": "Business Plan Generator",
+    "description": "Open the Business Plan Generator tool on VCM Suite.",
+    "category": "business",
+    "tags": [
+      "business"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-emerald-500",
+    "priority": 1050,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "business-slogan-generator",
+    "name": "Business Slogan Generator",
+    "description": "Open the Business Slogan Generator tool on VCM Suite.",
+    "category": "business",
+    "tags": [
+      "business"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-emerald-500",
+    "priority": 1051,
+    "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
   },
@@ -346,7 +800,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1022,
+    "priority": 1052,
     "engineType": "standalone",
     "inputType": "url",
     "outputType": "interactive"
@@ -361,7 +815,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1023,
+    "priority": 1053,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -376,7 +830,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1024,
+    "priority": 1054,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -391,7 +845,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1025,
+    "priority": 1055,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -407,7 +861,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1026,
+    "priority": 1056,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -422,7 +876,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1027,
+    "priority": 1057,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -437,7 +891,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1028,
+    "priority": 1058,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -452,7 +906,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1029,
+    "priority": 1059,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -467,9 +921,39 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-orange-500",
-    "priority": 1030,
+    "priority": 1060,
     "engineType": "calculator",
     "inputType": "number",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "change-bg-photo",
+    "name": "Change Bg Photo",
+    "description": "Open the Change Bg Photo tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1061,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "chart-maker",
+    "name": "Chart Maker",
+    "description": "Open the Chart Maker tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1062,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -482,9 +966,39 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1031,
+    "priority": 1063,
     "engineType": "standalone",
     "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "circle-crop-image",
+    "name": "Circle Crop Image",
+    "description": "Open the Circle Crop Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1064,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "cleanup-picture",
+    "name": "Cleanup Picture",
+    "description": "Open the Cleanup Picture tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1065,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -497,7 +1011,322 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1032,
+    "priority": 1066,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "cold-email-writer",
+    "name": "Cold Email Writer",
+    "description": "Open the Cold Email Writer tool on VCM Suite.",
+    "category": "ai",
+    "tags": [
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-fuchsia-500",
+    "priority": 1067,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "collage-maker",
+    "name": "Collage Maker",
+    "description": "Open the Collage Maker tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1068,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "colorize-photo",
+    "name": "Colorize Photo",
+    "description": "Open the Colorize Photo tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1069,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "combine-images",
+    "name": "Combine Images",
+    "description": "Open the Combine Images tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1070,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "compress",
+    "name": "Compress",
+    "description": "Open the Compress tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1071,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "compress-avi",
+    "name": "Compress Avi",
+    "description": "Open the Compress Avi tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1072,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "compress-mkv",
+    "name": "Compress Mkv",
+    "description": "Open the Compress Mkv tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1073,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "compress-mov",
+    "name": "Compress Mov",
+    "description": "Open the Compress Mov tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1074,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "description": "Open the Compress PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1075,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "content-brief-generator",
+    "name": "Content Brief Generator",
+    "description": "Open the Content Brief Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1076,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "content-improver",
+    "name": "Content Improver",
+    "description": "Open the Content Improver tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1077,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "content-planner",
+    "name": "Content Planner",
+    "description": "Open the Content Planner tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1078,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "content-summarizer",
+    "name": "Content Summarizer",
+    "description": "Open the Content Summarizer tool on VCM Suite.",
+    "category": "writing",
+    "tags": [
+      "writing"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-violet-500",
+    "priority": 1079,
+    "engineType": "standalone",
+    "inputType": "text",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "create-blank-pdf",
+    "name": "Create Blank PDF",
+    "description": "Open the Create Blank PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1080,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "crop-image",
+    "name": "Crop Image",
+    "description": "Open the Crop Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1081,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "crop-pdf",
+    "name": "Crop PDF",
+    "description": "Open the Crop PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1082,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "csv-to-excel",
+    "name": "Csv To Excel",
+    "description": "Open the Csv To Excel tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1083,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "csv-to-json",
+    "name": "CSV to JSON Converter Free Online",
+    "description": "Convert CSV data to clean JSON online for free. Handles quoted commas and escaped quotes, works privately in your browser, and downloads formatted JSON.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1084,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "csv-to-xml",
+    "name": "Csv To Xml",
+    "description": "Open the Csv To Xml tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1085,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "cutter",
+    "name": "Cutter",
+    "description": "Open the Cutter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1086,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "delete-pdf-pages",
+    "name": "Delete PDF Pages",
+    "description": "Open the Delete PDF Pages tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1087,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -512,9 +1341,39 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1033,
+    "priority": 1088,
     "engineType": "standalone",
     "inputType": "text",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "epub-to-pdf",
+    "name": "Epub To PDF",
+    "description": "Open the Epub To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1089,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "essay-writer",
+    "name": "Essay Writer",
+    "description": "Open the Essay Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1090,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -529,9 +1388,175 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1034,
+    "priority": 1091,
     "engineType": "calculator",
     "inputType": "number",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "excel-to-csv",
+    "name": "Excel To Csv",
+    "description": "Open the Excel To Csv tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1092,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "excel-to-pdf",
+    "name": "Excel To PDF",
+    "description": "Open the Excel To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1093,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "excel-to-xml",
+    "name": "Excel To Xml",
+    "description": "Open the Excel To Xml tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1094,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "explain-like-five",
+    "name": "Explain Like Five",
+    "description": "Open the Explain Like Five tool on VCM Suite.",
+    "category": "ai",
+    "tags": [
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-fuchsia-500",
+    "priority": 1095,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "extract-audio",
+    "name": "Extract Audio",
+    "description": "Open the Extract Audio tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator"
+    ],
+    "icon": "Music",
+    "iconBg": "bg-amber-500",
+    "priority": 1096,
+    "engineType": "standalone",
+    "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "extract-images-from-pdf",
+    "name": "Extract Images From PDF",
+    "description": "Open the Extract Images From PDF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "file"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1097,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "facebook-ad-headlines",
+    "name": "Facebook Ad Headlines",
+    "description": "Open the Facebook Ad Headlines tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1098,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "faq-generator",
+    "name": "FAQ Generator",
+    "description": "Open the FAQ Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1099,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "flip-image",
+    "name": "Flip Image",
+    "description": "Open the Flip Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1100,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "font-to-png",
+    "name": "Font To PNG",
+    "description": "Open the Font To PNG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1101,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "from-gif",
+    "name": "From GIF",
+    "description": "Open the From GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1102,
+    "engineType": "standalone",
+    "inputType": "image",
     "outputType": "interactive"
   },
   {
@@ -544,7 +1569,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1035,
+    "priority": 1103,
     "engineType": "image-compress",
     "inputType": "image",
     "outputType": "download"
@@ -559,7 +1584,158 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1036,
+    "priority": 1104,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-apng",
+    "name": "GIF To Apng",
+    "description": "Open the GIF To Apng tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1105,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-avif",
+    "name": "GIF To Avif",
+    "description": "Open the GIF To Avif tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1106,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-jpg",
+    "name": "GIF To JPG",
+    "description": "Open the GIF To JPG tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1107,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-mov",
+    "name": "GIF To Mov",
+    "description": "Open the GIF To Mov tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1108,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-pdf",
+    "name": "GIF To PDF",
+    "description": "Open the GIF To PDF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "file"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1109,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-png",
+    "name": "GIF To PNG",
+    "description": "Open the GIF To PNG tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1110,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "gif-to-webm",
+    "name": "GIF To Webm",
+    "description": "Open the GIF To Webm tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1111,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "grammar-fixer",
+    "name": "Grammar Fixer",
+    "description": "Open the Grammar Fixer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1112,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "grayscale-image",
+    "name": "Grayscale Image",
+    "description": "Open the Grayscale Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1113,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "heic-to-avif",
+    "name": "HEIC To Avif",
+    "description": "Open the HEIC To Avif tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1114,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "interactive"
@@ -574,8 +1750,39 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1037,
+    "priority": 1115,
     "engineType": "image-convert",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "heic-to-pdf",
+    "name": "HEIC To PDF",
+    "description": "Open the HEIC To PDF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "file"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1116,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "heic-to-png",
+    "name": "HEIC To PNG",
+    "description": "Open the HEIC To PNG tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1117,
+    "engineType": "standalone",
     "inputType": "image",
     "outputType": "interactive"
   },
@@ -589,10 +1796,25 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1038,
+    "priority": 1118,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "display"
+  },
+  {
+    "slug": "humanizer-ai",
+    "name": "Humanizer AI",
+    "description": "Open the Humanizer AI tool on VCM Suite.",
+    "category": "ai",
+    "tags": [
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-fuchsia-500",
+    "priority": 1119,
+    "engineType": "ai-generate",
+    "inputType": "text",
+    "outputType": "interactive"
   },
   {
     "slug": "identity-anchor-generator",
@@ -604,7 +1826,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "LayoutGrid",
     "iconBg": "bg-amber-500",
-    "priority": 1039,
+    "priority": 1120,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
@@ -619,10 +1841,25 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1040,
+    "priority": 1121,
     "engineType": "image-compress",
     "inputType": "image",
     "outputType": "download"
+  },
+  {
+    "slug": "image-metadata-viewer",
+    "name": "Image Metadata Viewer",
+    "description": "Open the Image Metadata Viewer tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1122,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
   },
   {
     "slug": "image-to-prompt",
@@ -635,9 +1872,71 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1041,
+    "priority": 1123,
     "engineType": "ai-generate",
     "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "image-to-text",
+    "name": "Image To Text",
+    "description": "Open the Image To Text tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1124,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "image-translate",
+    "name": "Image Translate",
+    "description": "Open the Image Translate tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1125,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "instagram-caption-generator",
+    "name": "Instagram Caption Generator",
+    "description": "Open the Instagram Caption Generator tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "social"
+    ],
+    "icon": "Instagram",
+    "iconBg": "bg-pink-500",
+    "priority": 1126,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "instagram-story-ideas",
+    "name": "Instagram Story Ideas",
+    "description": "Open the Instagram Story Ideas tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "social"
+    ],
+    "icon": "Instagram",
+    "iconBg": "bg-pink-500",
+    "priority": 1127,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -650,10 +1949,130 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1042,
+    "priority": 1128,
     "engineType": "ai-analysis",
     "inputType": "none",
     "outputType": "analysis"
+  },
+  {
+    "slug": "jpg-to-avif",
+    "name": "JPG To Avif",
+    "description": "Open the JPG To Avif tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1129,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-gif",
+    "name": "JPG To GIF",
+    "description": "Open the JPG To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1130,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-pdf",
+    "name": "JPG To PDF",
+    "description": "Open the JPG To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1131,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-png",
+    "name": "JPG To PNG",
+    "description": "Open the JPG To PNG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1132,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-svg",
+    "name": "JPG To Svg",
+    "description": "Open the JPG To Svg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1133,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-tiff",
+    "name": "JPG To Tiff",
+    "description": "Open the JPG To Tiff tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1134,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "jpg-to-webp",
+    "name": "JPG To WEBP",
+    "description": "Open the JPG To WEBP tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1135,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "json-to-xml",
+    "name": "JSON to XML Converter Free Online",
+    "description": "Convert valid JSON into readable XML online. Choose the root element, preview the result, and download XML privately without uploading your data.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1136,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "keyword-finder",
@@ -665,9 +2084,55 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1043,
+    "priority": 1137,
     "engineType": "standalone",
     "inputType": "text",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "landing-page-copy",
+    "name": "Landing Page Copy",
+    "description": "Open the Landing Page Copy tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1138,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "linkedin-post-generator",
+    "name": "Linkedin Post Generator",
+    "description": "Open the Linkedin Post Generator tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "social"
+    ],
+    "icon": "Linkedin",
+    "iconBg": "bg-blue-600",
+    "priority": 1139,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "listicle-writer",
+    "name": "Listicle Writer",
+    "description": "Open the Listicle Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1140,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -681,7 +2146,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1044,
+    "priority": 1141,
     "engineType": "calculator",
     "inputType": "number",
     "outputType": "interactive"
@@ -696,8 +2161,38 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1045,
+    "priority": 1142,
     "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "lorem-ipsum-generator",
+    "name": "Lorem Ipsum Generator",
+    "description": "Open the Lorem Ipsum Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1143,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "m4a-to-mp3",
+    "name": "M4a To MP3",
+    "description": "Open the M4a To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1144,
+    "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
   },
@@ -711,7 +2206,52 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-slate-500",
-    "priority": 1046,
+    "priority": 1145,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "m4a-to-mp4",
+    "name": "M4a To MP4",
+    "description": "Open the M4a To MP4 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1146,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "m4a-to-wav",
+    "name": "M4a To WAV",
+    "description": "Open the M4a To WAV tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1147,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "make-background-transparent",
+    "name": "Make Background Transparent",
+    "description": "Open the Make Background Transparent tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1148,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -726,7 +2266,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-orange-500",
-    "priority": 1047,
+    "priority": 1149,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -741,8 +2281,293 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-amber-500",
-    "priority": 1048,
+    "priority": 1150,
     "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "meme-maker",
+    "name": "Meme Maker",
+    "description": "Open the Meme Maker tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1151,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "meta-description-generator",
+    "name": "Meta Description Generator",
+    "description": "Open the Meta Description Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1152,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mkv-to-avi",
+    "name": "Mkv To Avi",
+    "description": "Open the Mkv To Avi tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1153,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mkv-to-gif",
+    "name": "Mkv To GIF",
+    "description": "Open the Mkv To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1154,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mkv-to-mov",
+    "name": "Mkv To Mov",
+    "description": "Open the Mkv To Mov tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1155,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mkv-to-mp3",
+    "name": "Mkv To MP3",
+    "description": "Open the Mkv To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1156,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mkv-to-mp4",
+    "name": "Mkv To MP4",
+    "description": "Open the Mkv To MP4 tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1157,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mov-to-avi",
+    "name": "Mov To Avi",
+    "description": "Open the Mov To Avi tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1158,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mov-to-gif",
+    "name": "Mov To GIF",
+    "description": "Open the Mov To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1159,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mov-to-mp3",
+    "name": "Mov To MP3",
+    "description": "Open the Mov To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1160,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mov-to-mp4",
+    "name": "Mov To MP4",
+    "description": "Open the Mov To MP4 tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1161,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mov-to-wav",
+    "name": "Mov To WAV",
+    "description": "Open the Mov To WAV tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1162,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-avi",
+    "name": "MP4 To Avi",
+    "description": "Open the MP4 To Avi tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1163,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-gif",
+    "name": "MP4 To GIF",
+    "description": "Open the MP4 To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1164,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-mov",
+    "name": "MP4 To Mov",
+    "description": "Open the MP4 To Mov tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1165,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-mp3",
+    "name": "MP4 To MP3",
+    "description": "Open the MP4 To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1166,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-ogg",
+    "name": "MP4 To Ogg",
+    "description": "Open the MP4 To Ogg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1167,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-wav",
+    "name": "MP4 To WAV",
+    "description": "Open the MP4 To WAV tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1168,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mp4-to-webm",
+    "name": "MP4 To Webm",
+    "description": "Open the MP4 To Webm tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1169,
+    "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
   },
@@ -756,9 +2581,24 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1049,
+    "priority": 1170,
     "engineType": "standalone",
     "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "mute",
+    "name": "Mute",
+    "description": "Open the Mute tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1171,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -771,9 +2611,39 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-slate-500",
-    "priority": 1050,
+    "priority": 1172,
     "engineType": "standalone",
     "inputType": "text",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "ogg-to-mp3",
+    "name": "Ogg To MP3",
+    "description": "Open the Ogg To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1173,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "ogg-to-wav",
+    "name": "Ogg To WAV",
+    "description": "Open the Ogg To WAV tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1174,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -786,7 +2656,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1051,
+    "priority": 1175,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -801,7 +2671,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-sky-500",
-    "priority": 1052,
+    "priority": 1176,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -816,9 +2686,69 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1053,
+    "priority": 1177,
     "engineType": "calculator",
     "inputType": "number",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "paragraph-completer",
+    "name": "Paragraph Completer",
+    "description": "Open the Paragraph Completer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1178,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "paragraph-rewriter",
+    "name": "Paragraph Rewriter",
+    "description": "Open the Paragraph Rewriter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1179,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "paragraph-writer",
+    "name": "Paragraph Writer",
+    "description": "Open the Paragraph Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1180,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "paraphrasing",
+    "name": "Paraphrasing",
+    "description": "Open the Paraphrasing tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1181,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -831,7 +2761,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1054,
+    "priority": 1182,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "interactive"
@@ -846,7 +2776,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1055,
+    "priority": 1183,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "download"
@@ -861,10 +2791,160 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1056,
+    "priority": 1184,
     "engineType": "file-edit",
     "inputType": "none",
     "outputType": "download"
+  },
+  {
+    "slug": "pdf-to-csv",
+    "name": "PDF To Csv",
+    "description": "Open the PDF To Csv tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1185,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-epub",
+    "name": "PDF To Epub",
+    "description": "Open the PDF To Epub tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1186,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "name": "PDF To JPG",
+    "description": "Open the PDF To JPG tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1187,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-png",
+    "name": "PDF To PNG",
+    "description": "Open the PDF To PNG tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1188,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-powerpoint",
+    "name": "PDF To Powerpoint",
+    "description": "Open the PDF To Powerpoint tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1189,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-text",
+    "name": "PDF To Text",
+    "description": "Open the PDF To Text tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1190,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-tiff",
+    "name": "PDF To Tiff",
+    "description": "Open the PDF To Tiff tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1191,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-word",
+    "name": "PDF To Word",
+    "description": "Open the PDF To Word tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1192,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-to-xlsx",
+    "name": "PDF To Xlsx",
+    "description": "Open the PDF To Xlsx tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1193,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pdf-translate",
+    "name": "PDF Translate",
+    "description": "Open the PDF Translate tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1194,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "photo-gallery-maker",
@@ -876,9 +2956,249 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1057,
+    "priority": 1195,
     "engineType": "standalone",
     "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "pixelate-image",
+    "name": "Pixelate Image",
+    "description": "Open the Pixelate Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1196,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-avif",
+    "name": "PNG To Avif",
+    "description": "Open the PNG To Avif tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1197,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-eps",
+    "name": "PNG To Eps",
+    "description": "Open the PNG To Eps tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1198,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-gif",
+    "name": "PNG To GIF",
+    "description": "Open the PNG To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1199,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-jpg",
+    "name": "PNG To JPG",
+    "description": "Open the PNG To JPG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1200,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-pdf",
+    "name": "PNG To PDF",
+    "description": "Open the PNG To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1201,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-svg",
+    "name": "PNG To Svg",
+    "description": "Open the PNG To Svg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1202,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-tiff",
+    "name": "PNG To Tiff",
+    "description": "Open the PNG To Tiff tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1203,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "png-to-webp",
+    "name": "PNG To WEBP",
+    "description": "Open the PNG To WEBP tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1204,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "podcast-writer",
+    "name": "Podcast Writer",
+    "description": "Open the Podcast Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1205,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "poll-generator",
+    "name": "Poll Generator",
+    "description": "Open the Poll Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1206,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "post-generator",
+    "name": "Post Generator",
+    "description": "Open the Post Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1207,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "post-ideas",
+    "name": "Post Ideas",
+    "description": "Open the Post Ideas tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1208,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "post-rewriter",
+    "name": "Post Rewriter",
+    "description": "Open the Post Rewriter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1209,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "post-writer",
+    "name": "Post Writer",
+    "description": "Open the Post Writer tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1210,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "powerpoint-to-pdf",
+    "name": "Powerpoint To PDF",
+    "description": "Open the Powerpoint To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1211,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -891,8 +3211,23 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-orange-500",
-    "priority": 1058,
+    "priority": 1212,
     "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "press-release-generator",
+    "name": "Press Release Generator",
+    "description": "Open the Press Release Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1213,
+    "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "interactive"
   },
@@ -906,7 +3241,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1059,
+    "priority": 1214,
     "engineType": "price-engine",
     "inputType": "url",
     "outputType": "analysis"
@@ -921,9 +3256,100 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1060,
+    "priority": 1215,
     "engineType": "ai-generate",
     "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "profile-photo",
+    "name": "Profile Photo",
+    "description": "Open the Profile Photo tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file",
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-slate-500",
+    "priority": 1216,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "psd-to-jpg",
+    "name": "Psd To JPG",
+    "description": "Open the Psd To JPG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1217,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "psd-to-pdf",
+    "name": "Psd To PDF",
+    "description": "Open the Psd To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1218,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "psd-to-png",
+    "name": "Psd To PNG",
+    "description": "Open the Psd To PNG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1219,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "psd-to-svg",
+    "name": "Psd To Svg",
+    "description": "Open the Psd To Svg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1220,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "qr-code-generator",
+    "name": "QR Code Generator",
+    "description": "Open the QR Code Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1221,
+    "engineType": "ai-generate",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -936,9 +3362,160 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1061,
+    "priority": 1222,
     "engineType": "standalone",
     "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "real-estate-description",
+    "name": "Real Estate Description",
+    "description": "Open the Real Estate Description tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1223,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "rearrange-pdf-pages",
+    "name": "Rearrange PDF Pages",
+    "description": "Open the Rearrange PDF Pages tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1224,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "redirect-trace",
+    "name": "Redirect Trace",
+    "description": "Open the Redirect Trace tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1225,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "remove-bg",
+    "name": "Remove Bg",
+    "description": "Open the Remove Bg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1226,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "remove-objects",
+    "name": "Remove Objects",
+    "description": "Open the Remove Objects tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1227,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "remove-person",
+    "name": "Remove Person",
+    "description": "Open the Remove Person tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1228,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "remove-text-photo",
+    "name": "Remove Text Photo",
+    "description": "Open the Remove Text Photo tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1229,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "repair-defects",
+    "name": "Repair Defects",
+    "description": "Open the Repair Defects tool on VCM Suite.",
+    "category": "business",
+    "tags": [
+      "business",
+      "ai"
+    ],
+    "icon": "Search",
+    "iconBg": "bg-emerald-500",
+    "priority": 1230,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "resize",
+    "name": "Resize",
+    "description": "Open the Resize tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1231,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "resize-image",
+    "name": "Resize Image",
+    "description": "Open the Resize Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1232,
+    "engineType": "standalone",
+    "inputType": "image",
     "outputType": "interactive"
   },
   {
@@ -951,7 +3528,22 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "LayoutGrid",
     "iconBg": "bg-amber-500",
-    "priority": 1062,
+    "priority": 1233,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "rotate-pdf",
+    "name": "Rotate PDF",
+    "description": "Open the Rotate PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1234,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -966,7 +3558,52 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1063,
+    "priority": 1235,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "sentence-rewriter",
+    "name": "Sentence Rewriter",
+    "description": "Open the Sentence Rewriter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1236,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "sharpen-image",
+    "name": "Sharpen Image",
+    "description": "Open the Sharpen Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1237,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "shorten-content",
+    "name": "Shorten Content",
+    "description": "Open the Shorten Content tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1238,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -981,7 +3618,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1064,
+    "priority": 1239,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -997,9 +3634,100 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1065,
+    "priority": 1240,
     "engineType": "standalone",
     "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "split-csv",
+    "name": "Split Csv",
+    "description": "Open the Split Csv tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1241,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "download"
+  },
+  {
+    "slug": "split-excel",
+    "name": "Split Excel",
+    "description": "Open the Split Excel tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1242,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "download"
+  },
+  {
+    "slug": "split-image",
+    "name": "Split Image",
+    "description": "Open the Split Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1243,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "download"
+  },
+  {
+    "slug": "story-generator",
+    "name": "Story Generator",
+    "description": "Open the Story Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1244,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "summarize-podcast",
+    "name": "Summarize Podcast",
+    "description": "Open the Summarize Podcast tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1245,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "summarize-youtube",
+    "name": "Summarize YouTube",
+    "description": "Open the Summarize YouTube tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator",
+      "social"
+    ],
+    "icon": "Youtube",
+    "iconBg": "bg-red-500",
+    "priority": 1246,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -1012,7 +3740,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-fuchsia-500",
-    "priority": 1066,
+    "priority": 1247,
     "engineType": "standalone",
     "inputType": "text",
     "outputType": "interactive"
@@ -1028,10 +3756,281 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1067,
+    "priority": 1248,
     "engineType": "ai-generate",
     "inputType": "text",
     "outputType": "interactive"
+  },
+  {
+    "slug": "svg-to-png",
+    "name": "Svg To PNG",
+    "description": "Open the Svg To PNG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1249,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "text-image-generator",
+    "name": "Text Image Generator",
+    "description": "Open the Text Image Generator tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1250,
+    "engineType": "ai-generate",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "text-to-image",
+    "name": "Text To Image",
+    "description": "Open the Text To Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1251,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiff-to-jpg",
+    "name": "Tiff To JPG",
+    "description": "Open the Tiff To JPG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1252,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiff-to-pdf",
+    "name": "Tiff To PDF",
+    "description": "Open the Tiff To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1253,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiff-to-png",
+    "name": "Tiff To PNG",
+    "description": "Open the Tiff To PNG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1254,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiff-to-svg",
+    "name": "Tiff To Svg",
+    "description": "Open the Tiff To Svg tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1255,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiff-to-text",
+    "name": "Tiff To Text",
+    "description": "Open the Tiff To Text tool on VCM Suite.",
+    "category": "writing",
+    "tags": [
+      "writing"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-violet-500",
+    "priority": 1256,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tiktok-script-writer",
+    "name": "TikTok Script Writer",
+    "description": "Open the TikTok Script Writer tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "social"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-sky-500",
+    "priority": 1257,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "title-rewriter",
+    "name": "Title Rewriter",
+    "description": "Open the Title Rewriter tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1258,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "to-gif",
+    "name": "To GIF",
+    "description": "Open the To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1259,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "to-text",
+    "name": "To Text",
+    "description": "Open the To Text tool on VCM Suite.",
+    "category": "writing",
+    "tags": [
+      "writing"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-violet-500",
+    "priority": 1260,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "to-webp",
+    "name": "To WEBP",
+    "description": "Open the To WEBP tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1261,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "tone-of-voice",
+    "name": "Tone Of Voice",
+    "description": "Open the Tone Of Voice tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1262,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "transcribe-podcast",
+    "name": "Transcribe Podcast",
+    "description": "Open the Transcribe Podcast tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1263,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "translate",
+    "name": "Translate",
+    "description": "Open the Translate tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1264,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "trivia-generator",
+    "name": "Trivia Generator",
+    "description": "Open the Trivia Generator tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1265,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "unblur-image",
+    "name": "Unblur Image",
+    "description": "Open the Unblur Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1266,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "download"
   },
   {
     "slug": "universal-shopping-cart",
@@ -1043,7 +4042,37 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "ShoppingBag",
     "iconBg": "bg-emerald-500",
-    "priority": 1068,
+    "priority": 1267,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "unix-timestamp-converter",
+    "name": "Unix Timestamp Converter",
+    "description": "Open the Unix Timestamp Converter tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1268,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "download"
+  },
+  {
+    "slug": "unlock-pdf",
+    "name": "Unlock PDF",
+    "description": "Open the Unlock PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1269,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1059,9 +4088,24 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Calculator",
     "iconBg": "bg-emerald-500",
-    "priority": 1069,
+    "priority": 1270,
     "engineType": "calculator",
     "inputType": "number",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "upscale-image",
+    "name": "Upscale Image",
+    "description": "Open the Upscale Image tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1271,
+    "engineType": "standalone",
+    "inputType": "image",
     "outputType": "interactive"
   },
   {
@@ -1074,7 +4118,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Video",
     "iconBg": "bg-amber-500",
-    "priority": 1070,
+    "priority": 1272,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1089,7 +4133,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1071,
+    "priority": 1273,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "download"
@@ -1104,7 +4148,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Video",
     "iconBg": "bg-amber-500",
-    "priority": 1072,
+    "priority": 1274,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "download"
@@ -1119,7 +4163,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-violet-500",
-    "priority": 1073,
+    "priority": 1275,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1134,7 +4178,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1074,
+    "priority": 1276,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1149,7 +4193,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1075,
+    "priority": 1277,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1165,7 +4209,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-amber-500",
-    "priority": 1076,
+    "priority": 1278,
     "engineType": "standalone",
     "inputType": "file",
     "outputType": "interactive"
@@ -1180,9 +4224,69 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Music",
     "iconBg": "bg-slate-500",
-    "priority": 1077,
+    "priority": 1279,
     "engineType": "standalone",
     "inputType": "file",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "vsdx-to-docx",
+    "name": "Vsdx To Docx",
+    "description": "Open the Vsdx To Docx tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1280,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "vsdx-to-jpg",
+    "name": "Vsdx To JPG",
+    "description": "Open the Vsdx To JPG tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1281,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "vsdx-to-pdf",
+    "name": "Vsdx To PDF",
+    "description": "Open the Vsdx To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1282,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "vsdx-to-pptx",
+    "name": "Vsdx To Pptx",
+    "description": "Open the Vsdx To Pptx tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1283,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -1195,7 +4299,23 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1078,
+    "priority": 1284,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "download"
+  },
+  {
+    "slug": "watermark-pdf",
+    "name": "Watermark PDF",
+    "description": "Open the Watermark PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file",
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-slate-500",
+    "priority": 1285,
     "engineType": "standalone",
     "inputType": "image",
     "outputType": "download"
@@ -1210,9 +4330,84 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-stone-500",
-    "priority": 1079,
+    "priority": 1286,
     "engineType": "standalone",
     "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webm-to-mov",
+    "name": "Webm To Mov",
+    "description": "Open the Webm To Mov tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1287,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webm-to-mp3",
+    "name": "Webm To MP3",
+    "description": "Open the Webm To MP3 tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1288,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webm-to-mp4",
+    "name": "Webm To MP4",
+    "description": "Open the Webm To MP4 tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1289,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webp-to-avif",
+    "name": "WEBP To Avif",
+    "description": "Open the WEBP To Avif tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1290,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webp-to-gif",
+    "name": "WEBP To GIF",
+    "description": "Open the WEBP To GIF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1291,
+    "engineType": "standalone",
+    "inputType": "image",
     "outputType": "interactive"
   },
   {
@@ -1225,9 +4420,55 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileImage",
     "iconBg": "bg-sky-500",
-    "priority": 1080,
+    "priority": 1292,
     "engineType": "image-convert",
     "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webp-to-pdf",
+    "name": "WEBP To PDF",
+    "description": "Open the WEBP To PDF tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image",
+      "file"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1293,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "webp-to-png",
+    "name": "WEBP To PNG",
+    "description": "Open the WEBP To PNG tool on VCM Suite.",
+    "category": "image",
+    "tags": [
+      "image"
+    ],
+    "icon": "FileImage",
+    "iconBg": "bg-sky-500",
+    "priority": 1294,
+    "engineType": "standalone",
+    "inputType": "image",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "website-technology-detector",
+    "name": "Website Technology Detector",
+    "description": "Open the Website Technology Detector tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1295,
+    "engineType": "standalone",
+    "inputType": "none",
     "outputType": "interactive"
   },
   {
@@ -1240,7 +4481,67 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Star",
     "iconBg": "bg-violet-500",
-    "priority": 1081,
+    "priority": 1296,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "word-to-pdf",
+    "name": "Word To PDF",
+    "description": "Open the Word To PDF tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1297,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "xml-to-csv",
+    "name": "Xml To Csv",
+    "description": "Open the Xml To Csv tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1298,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "xml-to-excel",
+    "name": "Xml To Excel",
+    "description": "Open the Xml To Excel tool on VCM Suite.",
+    "category": "utilities",
+    "tags": [
+      "utilities"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-stone-500",
+    "priority": 1299,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "xml-to-json",
+    "name": "XML to JSON Converter Free Online",
+    "description": "Convert XML documents to formatted JSON online for free. Preserve element attributes, preview the output, and download JSON privately in your browser.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "Star",
+    "iconBg": "bg-slate-500",
+    "priority": 1300,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "interactive"
@@ -1257,10 +4558,26 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1082,
+    "priority": 1301,
     "engineType": "ai-analysis",
     "inputType": "none",
     "outputType": "analysis"
+  },
+  {
+    "slug": "youtube-script-writer",
+    "name": "YouTube Script Writer",
+    "description": "Open the YouTube Script Writer tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator",
+      "social"
+    ],
+    "icon": "Youtube",
+    "iconBg": "bg-red-500",
+    "priority": 1302,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
   },
   {
     "slug": "youtube-thumbnail-analyzer",
@@ -1274,7 +4591,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1083,
+    "priority": 1303,
     "engineType": "ai-analysis",
     "inputType": "image",
     "outputType": "analysis"
@@ -1290,10 +4607,43 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1084,
+    "priority": 1304,
     "engineType": "standalone",
     "inputType": "none",
     "outputType": "download"
+  },
+  {
+    "slug": "youtube-to-text",
+    "name": "YouTube To Text",
+    "description": "Open the YouTube To Text tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator",
+      "social"
+    ],
+    "icon": "Youtube",
+    "iconBg": "bg-red-500",
+    "priority": 1305,
+    "engineType": "standalone",
+    "inputType": "none",
+    "outputType": "interactive"
+  },
+  {
+    "slug": "youtube-transcript",
+    "name": "YouTube Transcript",
+    "description": "Open the YouTube Transcript tool on VCM Suite.",
+    "category": "creator",
+    "tags": [
+      "creator",
+      "social",
+      "ai"
+    ],
+    "icon": "Youtube",
+    "iconBg": "bg-red-500",
+    "priority": 1306,
+    "engineType": "ai-generate",
+    "inputType": "none",
+    "outputType": "display"
   },
   {
     "slug": "youtube-transcript-generator",
@@ -1307,10 +4657,25 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "Youtube",
     "iconBg": "bg-red-500",
-    "priority": 1085,
+    "priority": 1307,
     "engineType": "ai-generate",
     "inputType": "none",
     "outputType": "display"
+  },
+  {
+    "slug": "zip",
+    "name": "Zip",
+    "description": "Open the Zip tool on VCM Suite.",
+    "category": "file",
+    "tags": [
+      "file"
+    ],
+    "icon": "FileText",
+    "iconBg": "bg-slate-500",
+    "priority": 1308,
+    "engineType": "zip",
+    "inputType": "none",
+    "outputType": "download"
   },
   {
     "slug": "zip-file-creator",
@@ -1322,7 +4687,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1086,
+    "priority": 1309,
     "engineType": "zip",
     "inputType": "none",
     "outputType": "download"
@@ -1337,7 +4702,7 @@ export const generatedToolRouteManifest = [
     ],
     "icon": "FileText",
     "iconBg": "bg-slate-500",
-    "priority": 1087,
+    "priority": 1310,
     "engineType": "zip",
     "inputType": "none",
     "outputType": "download"

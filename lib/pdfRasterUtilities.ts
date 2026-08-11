@@ -1,0 +1,2 @@
+export function pdfRenderScale(width: number, height: number, maxDimension = 2400) { if (width <= 0 || height <= 0) throw new Error("PDF page dimensions must be positive."); return Math.min(3, maxDimension / Math.max(width, height)); }
+export function pdfPageImageName(base: string, page: number, total: number, extension: "jpg" | "png") { const safe = base.replace(/\.pdf$/i, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "") || "pdf-page"; return `${safe}-page-${String(page).padStart(String(total).length, "0")}.${extension}`; }

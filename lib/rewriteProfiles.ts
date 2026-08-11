@@ -1,0 +1,13 @@
+export type RewriteMode="rephrase"|"article"|"improve"|"paragraph"|"sentence"|"paragraph-write"|"paraphrase"|"post"|"summary";
+export const rewriteProfiles:Record<RewriteMode,{label:string;instruction:string}>={
+  rephrase:{label:"Rephrase text",instruction:"Rephrase the text with fresh syntax and vocabulary while preserving every factual claim, qualification, name, number, and citation."},
+  article:{label:"Rewrite article",instruction:"Rewrite the article for clearer flow and varied sentence structure. Preserve headings, paragraph logic, facts, quotations, citations, names, numbers, and uncertainty."},
+  improve:{label:"Improve content",instruction:"Improve clarity, concision, transitions, and readability. Remove repetition and vague filler without adding facts, examples, promises, evidence, or conclusions."},
+  paragraph:{label:"Rewrite paragraph",instruction:"Rewrite the paragraph as one coherent paragraph with a clear topic sentence, logical transitions, and concise wording while preserving meaning and factual scope."},
+  sentence:{label:"Rewrite sentence",instruction:"Rewrite the sentence for clarity and natural rhythm without changing its meaning, tense, factual content, names, numbers, or degree of certainty."},
+  "paragraph-write":{label:"Draft paragraph",instruction:"Turn the supplied facts or notes into one coherent paragraph. Use only information explicitly present in the input; do not add examples, evidence, names, dates, numbers, or claims."},
+  paraphrase:{label:"Paraphrase text",instruction:"Paraphrase the passage using meaningfully different wording and sentence construction while preserving all claims, relationships, qualifications, citations, quotations, names, and numbers."},
+  post:{label:"Rewrite post",instruction:"Rewrite the social or blog post for a clearer opening, concise body, and natural closing. Preserve facts and promises, and do not add hashtags, engagement claims, testimonials, urgency, or calls to action absent from the source."},
+  summary:{label:"Summarize transcript",instruction:"Summarize the transcript faithfully with a concise overview and key points. Include action items only when explicitly stated. Do not invent speakers, facts, conclusions, timestamps, or recommendations."},
+};
+export function rewriteSystemPrompt(mode:RewriteMode){return `You are a careful professional editor. ${rewriteProfiles[mode].instruction}\n\nRules:\n- Never invent or infer facts.\n- Never fabricate sources, quotations, statistics, examples, or personal experience.\n- Preserve the author's intended meaning and level of certainty.\n- Return only the rewritten text, with no preface or commentary.\n- If the input is already clear, make only modest changes.`}

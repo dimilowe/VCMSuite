@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import ImageCanvasWorkspace from "@/components/tools/ImageCanvasWorkspace";
+import DedicatedToolSeo from "@/components/tools/DedicatedToolSeo";
+
+export const metadata: Metadata = { title: "Convert Image to Grayscale Online Free | VCM Suite", description: "Turn a photo into a black-and-white grayscale image online. Preview and download a private full-resolution PNG without uploading your file.", alternates: { canonical: "/tools/grayscale-image" } };
+const faqs = [
+  { question: "Is grayscale the same as pure black and white?", answer: "Grayscale preserves many shades between black and white. A one-bit black-and-white image contains only two colors." },
+  { question: "Does the output keep the original dimensions?", answer: "Yes. Width and height remain unchanged while the color information is converted to grayscale." },
+  { question: "Can VCM Suite see the image?", answer: "No. The conversion runs inside your browser and the photo is not uploaded." },
+];
+
+export default function GrayscaleImagePage() {
+  return <main className="min-h-screen bg-gray-50"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Grayscale Image Converter", applicationCategory: "MultimediaApplication", operatingSystem: "Web browser", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} /><section className="px-4 py-12 md:py-16"><div className="mx-auto max-w-4xl"><p className="font-semibold text-orange-600">Free black-and-white photo tool</p><h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">Convert Image to Grayscale</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-gray-600">Remove color from a photo while preserving its tonal detail and original dimensions. Everything is processed privately on your device.</p><div className="mt-8"><ImageCanvasWorkspace mode="grayscale" acceptLabel="JPG, PNG, WEBP, GIF, and browser-supported images" downloadName="grayscale-image.png" /></div></div></section><DedicatedToolSeo name="grayscale image converter" summary="Grayscale conversion replaces color with shades determined by image luminance, producing a neutral result suitable for print preparation, visual studies, memorials, and classic styling." steps={["Upload a browser-supported image up to 25 MB.", "Inspect the full-resolution grayscale preview.", "Download the converted image as PNG."]} details={["Unlike a harsh threshold effect, grayscale retains highlights, midtones, shadows, texture, and photographic detail.", "Transparent areas in supported source images remain transparent in the exported PNG."]} faqs={faqs} related={[{ href: "/tools/flip-image", label: "Flip Image" }, { href: "/tools/circle-crop-image", label: "Circle Crop Image" }, { href: "/tools/image-compressor", label: "Image Compressor" }]} /></main>;
+}
