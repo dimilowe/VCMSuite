@@ -74,9 +74,9 @@ export function SignupForm({ prefillEmail }: SignupFormProps) {
   return (
     <Card className="max-w-md mx-auto">
       <CardHeader>
-        <CardTitle>Complete Your Purchase</CardTitle>
+        <CardTitle>{prefillEmail ? 'Complete Your Purchase' : 'Create Your Account'}</CardTitle>
         <CardDescription>
-          Create your account to access your purchase
+          {prefillEmail ? 'Create your account to access your purchase' : 'Sign up for free — no purchase required'}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -121,7 +121,7 @@ export function SignupForm({ prefillEmail }: SignupFormProps) {
             className="w-full bg-orange-500 hover:bg-orange-600"
             disabled={loading}
           >
-            {loading ? 'Creating Account...' : 'Create Account & Access Purchase'}
+            {loading ? 'Creating Account...' : prefillEmail ? 'Create Account & Access Purchase' : 'Create Free Account'}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
             Already have an account?{" "}
