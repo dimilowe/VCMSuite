@@ -224,9 +224,19 @@ export default function AudioEffectTool({
     );
   }, []);
 
+  // getCtx resumes the context — only call this before playback, not for decoding.
   const getCtx = useCallback(async () => {
     if (!ctxRef.current) ctxRef.current = new AudioContext();
     if (ctxRef.current.state === "suspended") await ctxRef.current.resume();
+    return ctxRef.current;
+  }, []);
+
+  // getDecodeCtx returns (or creates) an AudioContext without awaiting resume.
+  // decodeAudioData works on suspended contexts and resume() can hang on some browsers.
+  const getDecodeCtx = useCallback(() => {
+    if (!ctxRef.current || ctxRef.current.state === "closed") {
+      ctxRef.current = new AudioContext();
+    }
     return ctxRef.current;
   }, []);
 
@@ -256,8 +266,14 @@ export default function AudioEffectTool({
     setError(null);
     try {
       const arr = await f.arrayBuffer();
-      const ctx = await getCtx();
-      const decoded = await ctx.decodeAudioData(arr.slice(0));
+      const ctx = getDecodeCtx();
+      // Race against a 20-second timeout in case decodeAudioData hangs silently.
+      const decoded = await Promise.race([
+        ctx.decodeAudioData(arr.slice(0)),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Decode timed out")), 20000)
+        ),
+      ]);
       setFile(f);
       setAudioBuffer(decoded);
     } catch {
@@ -267,7 +283,7 @@ export default function AudioEffectTool({
     } finally {
       setLoading(false);
     }
-  }, [getCtx]);
+  }, [getDecodeCtx]);
 
   const onFileInput = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
