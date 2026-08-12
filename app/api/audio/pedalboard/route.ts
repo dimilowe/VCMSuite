@@ -11,7 +11,14 @@ const ALLOWED_EXTS = new Set([".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", "
 const PROCESSING_TIMEOUT_MS = 180000;
 
 function getPythonCandidates() {
-  return ["python3.11", "python3", "python"];
+  return [
+    process.env.PYTHON_BIN,
+    process.env.PYTHON_PATH,
+    "/home/runner/workspace/.pythonlibs/bin/python3.11",
+    "python3.11",
+    "python3",
+    "python",
+  ].filter(Boolean) as string[];
 }
 
 function cleanupDirectory(dirPath: string | null) {
