@@ -6,6 +6,7 @@ import { AuthModal } from '@/components/auth-modal';
 import UpgradeModal from '@/components/modals/UpgradeModal';
 import type { UserTier } from '@/lib/pricing/types';
 import type { CloudId, EntitlementTier, CloudEntitlementsMap } from '@/lib/types/cloudEntitlements';
+import { DailyToolUsageGate } from '@/components/monetization/DailyToolUsageGate';
 
 interface AppProviderProps {
   children: React.ReactNode;
@@ -31,6 +32,7 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
     openUpgradeModal,
   } = useUIStore();
   const [resolvedTier, setResolvedTier] = useState<UserTier>(currentTier);
+  const [entitlementsReady, setEntitlementsReady] = useState(false);
 
   useEffect(() => {
     setResolvedTier(currentTier);
@@ -58,6 +60,8 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
         }
       } catch (error) {
         console.error('Failed to fetch cloud entitlements:', error);
+      } finally {
+        setEntitlementsReady(true);
       }
     }
     
@@ -106,7 +110,7 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
 
   return (
     <>
-      {children}
+      <DailyToolUsageGate userTier={resolvedTier} ready={entitlementsReady}>{children}</DailyToolUsageGate>
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={closeAuthModal}
@@ -116,7 +120,7 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
         isOpen={isUpgradeModalOpen}
         onClose={closeUpgradeModal}
         currentTier={resolvedTier}
-        requiredFeature={mappedFeature as 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | undefined}
+        requiredFeature={mappedFeature as 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | 'dailyUsage' | undefined}
         targetTier={upgradeRequiredTier || 'starter'}
       />
     </>

@@ -2,7 +2,6 @@
 
 import MonetizationBar from "@/components/MonetizationBar";
 import CreatorStack from "@/components/CreatorStack";
-import SaveUpgradeSection from "@/components/monetization/SaveUpgradeSection";
 import { useSearchParams } from "next/navigation";
 
 export default function ToolsLayoutClient({
@@ -22,7 +21,6 @@ export default function ToolsLayoutClient({
             <div className="max-w-4xl mx-auto px-4">
               <CreatorStack />
             </div>
-            <SaveUpgradeSection />
           </>
         )}
       </div>

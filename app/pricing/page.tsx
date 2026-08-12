@@ -389,7 +389,7 @@ function PricingPageContent() {
         <section className="mt-10 pb-8 rounded-2xl bg-zinc-900 text-white p-6">
           <h3 className="text-2xl font-bold">Start with one plan. Cancel anytime.</h3>
           <p className="text-zinc-300 mt-2">
-            Keep tools free for usage, and only pay when you want saved systems and reusable workflows.
+            Use any tool twice free every 24 hours, or upgrade to Pro for unlimited daily access.
           </p>
           <button
             onClick={handleSubscribe}

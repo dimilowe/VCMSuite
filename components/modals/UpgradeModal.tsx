@@ -10,7 +10,7 @@ interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentTier: UserTier;
-  requiredFeature?: 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory';
+  requiredFeature?: 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | 'dailyUsage';
   targetTier?: 'starter' | 'basic' | 'pro';
 }
 
@@ -50,6 +50,7 @@ const FEATURE_TO_TIER: Record<string, 'starter' | 'basic' | 'pro'> = {
   memory: 'starter',
   workflows: 'starter',
   ai: 'pro',
+  dailyUsage: 'pro',
 };
 
 const FEATURE_LABELS: Record<string, string> = {
@@ -58,6 +59,7 @@ const FEATURE_LABELS: Record<string, string> = {
   workflows: 'Workflow Builder',
   exports: 'Clean Downloads',
   memory: 'Memory & History',
+  dailyUsage: 'Unlimited Daily Tool Uses',
 };
 
 export default function UpgradeModal({
@@ -138,7 +140,9 @@ export default function UpgradeModal({
           </div>
 
           <p className="text-zinc-600 mb-4">
-            {requiredFeature 
+            {requiredFeature === 'dailyUsage'
+              ? "You've used your 2 free tool uses for today. Upgrade to Pro for unlimited daily access."
+              : requiredFeature
               ? `${FEATURE_LABELS[requiredFeature]} requires ${offer.label} or higher.`
               : `Take your creator toolkit to the next level.`
             }
