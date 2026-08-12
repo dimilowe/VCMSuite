@@ -7,12 +7,6 @@ import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { useState, useRef, useEffect } from "react";
 
-interface DropdownItem {
-  label: string;
-  href: string;
-  description?: string;
-}
-
 interface ResourceItem {
   label: string;
   href: string;
@@ -25,22 +19,6 @@ interface ResourceCategory {
   name: string;
   items: ResourceItem[];
 }
-
-interface NavDropdown {
-  label: string;
-  items: DropdownItem[];
-}
-
-const productDropdown: NavDropdown = {
-  label: "Store",
-  items: [
-    { label: "Apps", href: "/apps", description: "Premium applications for creators" },
-    { label: "Downloads", href: "/downloads", description: "Digital downloads & assets" },
-    { label: "Templates", href: "/funnels", description: "Conversion-focused templates" },
-    { label: "Courses", href: "/courses", description: "Video courses & tutorials" },
-    { label: "Freebies", href: "/freebies", description: "Free products & resources" },
-  ]
-};
 
 const resourceCategories: ResourceCategory[] = [
   {
@@ -217,52 +195,6 @@ export function Navbar() {
                 Tools
               </Link>
 
-              {/* Store Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => handleDropdownEnter("Store")}
-                onMouseLeave={handleDropdownLeave}
-              >
-                <button
-                  className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
-                    openDropdown === "Store" 
-                      ? 'text-orange-500 bg-orange-50' 
-                      : 'text-gray-700 hover:text-orange-500 hover:bg-gray-50'
-                  }`}
-                >
-                  Store
-                  <ChevronDown className={`h-4 w-4 transition-transform ${
-                    openDropdown === "Store" ? 'rotate-180' : ''
-                  }`} />
-                </button>
-                
-                {openDropdown === "Store" && (
-                  <div className="absolute top-full left-0 pt-2 z-[80]">
-                    <div className="bg-white border border-gray-200 rounded-xl shadow-xl min-w-[280px] overflow-hidden">
-                      <div className="py-2">
-                        {productDropdown.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className="block px-5 py-3 hover:bg-gray-50 transition-colors"
-                            onClick={() => setOpenDropdown(null)}
-                          >
-                            <span className="block text-sm font-medium text-gray-900">
-                              {item.label}
-                            </span>
-                            {item.description && (
-                              <span className="block text-xs text-gray-500 mt-0.5">
-                                {item.description}
-                              </span>
-                            )}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
               {SHOW_TOOLS_AND_CLOUDS && (
                 <>
                   {/* Resources Mega Menu */}
@@ -367,12 +299,6 @@ export function Navbar() {
                 </>
               )}
               
-              <Link 
-                href="/newsletter" 
-                className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-orange-500 hover:bg-gray-50 transition-colors rounded-lg"
-              >
-                Magazine
-              </Link>
             </div>
           </div>
           
@@ -597,43 +523,6 @@ export function Navbar() {
               </div>
             </div>
 
-            <div>
-              <button
-                onClick={() => setMobileOpenDropdown(
-                  mobileOpenDropdown === "Store" ? null : "Store"
-                )}
-                className="flex items-center justify-between w-full text-sm font-medium py-3 text-gray-700"
-              >
-                Store
-                <ChevronDown className={`h-4 w-4 transition-transform ${
-                  mobileOpenDropdown === "Store" ? 'rotate-180' : ''
-                }`} />
-              </button>
-              
-              {mobileOpenDropdown === "Store" && (
-                <div className="pl-4 pb-2 space-y-1">
-                  {productDropdown.items.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block py-2 text-sm text-gray-600 hover:text-orange-500 transition-colors"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setMobileOpenDropdown(null);
-                      }}
-                    >
-                      {item.label}
-                      {item.description && (
-                        <span className="block text-xs text-gray-400 mt-0.5">
-                          {item.description}
-                        </span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
             {SHOW_TOOLS_AND_CLOUDS && (
               <div>
                 <button
@@ -699,14 +588,6 @@ export function Navbar() {
               </div>
             )}
             
-            <Link 
-              href="/newsletter" 
-              className="block text-sm font-medium py-3 text-gray-700 hover:text-orange-500 transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Magazine
-            </Link>
-
             {SHOW_TOOLS_AND_CLOUDS && (
               <button
                 type="button"

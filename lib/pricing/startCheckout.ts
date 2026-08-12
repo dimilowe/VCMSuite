@@ -18,6 +18,19 @@ export async function startTierCheckout(tier: 'starter' | 'basic' | 'pro'): Prom
   return url;
 }
 
+export async function startUnlimitedToolsCheckout(): Promise<string> {
+  const response = await fetch('/api/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'global' }),
+  });
+
+  const data = await response.json().catch(() => ({})) as { url?: string; error?: string };
+  if (!response.ok) throw new Error(data.error || 'Failed to create checkout session');
+  if (!data.url) throw new Error('No checkout URL returned');
+  return data.url;
+}
+
 export async function startBundleCheckout(bundle: Exclude<CloudBundleType, 'none'>): Promise<string> {
   const offer = getBundleOffer(bundle);
   

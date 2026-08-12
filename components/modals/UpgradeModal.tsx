@@ -5,6 +5,7 @@ import { X, Lock, Sparkles, Zap, Brain, Download, Workflow } from 'lucide-react'
 import { Button } from '@/components/ui/button';
 import { OFFERS_REGISTRY } from '@/lib/pricing/offersRegistry';
 import type { UserTier } from '@/lib/pricing/types';
+import { startUnlimitedToolsCheckout } from '@/lib/pricing/startCheckout';
 
 interface UpgradeModalProps {
   isOpen: boolean;
@@ -80,6 +81,10 @@ export default function UpgradeModal({
   const handleUpgrade = async () => {
     setIsLoading(true);
     try {
+      if (requiredFeature === 'dailyUsage') {
+        window.location.href = await startUnlimitedToolsCheckout();
+        return;
+      }
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

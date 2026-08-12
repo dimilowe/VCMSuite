@@ -81,7 +81,7 @@ export function DailyToolUsageGate({ children, userTier, ready }: { children: Re
   return <>
     {children}
     {ready && isToolPage && userTier === 'free' && usage && !usage.unlimited && (
-      <aside className="fixed bottom-5 left-5 z-40 rounded-xl border border-zinc-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur" aria-live="polite">
+      <aside className="fixed bottom-20 right-4 z-40 rounded-xl border border-zinc-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur" aria-live="polite">
         <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900"><Gauge className="h-4 w-4 text-orange-600" />{usage.remaining} of {usage.limit} free uses left</div>
         <div className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500"><Clock3 className="h-3.5 w-3.5" />Rolling 24-hour limit</div>
       </aside>

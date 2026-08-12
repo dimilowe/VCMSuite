@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pricing | VCM Suite",
+  title: "VCM Pro Unlimited Pricing | Unlimited Tool Usage",
   description:
-    "One simple VCM Suite subscription: keep tools free, unlock saving presets and workspace outputs across the platform.",
+    "Use any VCM tool twice free every 24 hours, or subscribe to VCM Pro Unlimited for unlimited usage across the complete tool library.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Pricing | VCM Suite",
+    title: "VCM Pro Unlimited Pricing | VCM Suite",
     description:
-      "One simple subscription to save presets and workspace outputs across all tools.",
+      "Remove the two-use daily limit with one subscription covering every available VCM tool.",
     url: "/pricing",
     type: "website",
   },

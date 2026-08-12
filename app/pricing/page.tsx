@@ -22,88 +22,87 @@ type Plan = {
 
 const GLOBAL_PLAN: Plan = {
   id: "global",
-  name: "VCM Pro Save",
+  name: "VCM Pro Unlimited",
   price: GLOBAL_SUBSCRIPTION_PRICE_LABEL,
   badge: "Single plan",
-  description: "One subscription for your whole account across tools and workstations.",
+  description: "Unlimited daily access to the complete VCM tool library with one subscription.",
   gradient: "from-emerald-500 to-teal-600",
   features: [
-    "Open any tool output in Image, PDF, or Audio Workstations",
-    "Build modular workstation layouts with drag-and-drop widgets",
-    "Save presets for tools",
-    "Save outputs to Workspace",
-    "Download clean files",
-    "Works across all clouds and tools",
+    "Unlimited runs across every available VCM tool",
+    "No two-use daily cap",
+    "Converters, generators, analyzers, and utilities included",
+    "Use Image, PDF, and Audio Workstations",
+    "Download completed tool outputs",
+    "One plan for your entire account",
     "Cancel anytime",
   ],
 };
 
 const VALUE_STACK = [
   {
-    title: "Create, then continue editing instantly",
+    title: "Keep working after run two",
     detail:
-      "Move from any tool result into the right workstation (Image, PDF, Audio) without restarting your workflow.",
+      "Continue converting, generating, analyzing, and downloading without waiting for the 24-hour window to roll forward.",
   },
   {
-    title: "Run modular workflows on one canvas",
+    title: "Use the entire tool library",
     detail:
-      "Add the widgets you need and keep editing on the same file instead of bouncing between pages.",
+      "One subscription covers every available VCM utility instead of charging separately by tool or category.",
   },
   {
-    title: "Turn free exports into a growth loop",
+    title: "Remove friction from repeat workflows",
     detail:
-      "Free users can preview tool outputs; subscribers download clean client-ready deliverables.",
+      "Run the same tool repeatedly or move between multiple tools without watching a daily allowance.",
   },
 ];
 
 const COMPARISON_ROWS = [
-  { label: "Use all tools", free: "Yes", pro: "Yes" },
+  { label: "Tool runs per rolling 24 hours", free: "2 total", pro: "Unlimited" },
+  { label: "Use all available tools", free: "Yes, within limit", pro: "Yes, unlimited" },
   { label: "Use Image/PDF/Audio Workstations", free: "Yes", pro: "Yes" },
   { label: "Modular widget editing", free: "Yes", pro: "Yes" },
-  { label: "Preview generated outputs", free: "Yes", pro: "Yes" },
-  { label: "Download clean files", free: "No", pro: "Yes" },
-  { label: "Save tool presets", free: "No", pro: "Yes" },
-  { label: "Save outputs to Workspace", free: "No", pro: "Yes" },
-  { label: "Access from any device after login", free: "Limited", pro: "Yes" },
+  { label: "Converters, generators, and analyzers", free: "Within 2-run limit", pro: "Unlimited" },
+  { label: "Download completed outputs", free: "Within 2-run limit", pro: "Unlimited" },
+  { label: "Account-wide access", free: "Daily cap", pro: "Unlimited" },
   { label: "Monthly price", free: "$0", pro: `$${GLOBAL_SUBSCRIPTION_MONTHLY_PRICE}` },
 ];
 
 const FAQS = [
   {
     q: "Do I need this to use the tools?",
-    a: "No. Tools and workstations remain free to use and preview. Subscription unlocks saved systems and clean downloads.",
+    a: "No. You can use any available tool twice per rolling 24-hour period for free. Pro removes that daily limit.",
   },
   {
     q: "What happens if I cancel?",
-    a: "You can cancel anytime. Your plan will not renew, and free usage remains available.",
+    a: "You can cancel anytime. Your plan will not renew, and you will return to two free tool runs per rolling 24 hours.",
   },
   {
-    q: "What is the biggest subscriber unlock?",
-    a: "Downloading clean files, plus saving presets and workspace outputs for repeatable production.",
+    q: "What does unlimited access cover?",
+    a: "It covers repeated daily use of every available VCM tool, including converters, generators, analyzers, calculators, and file utilities.",
   },
 ];
 
 const PROOF_STATS = [
-  { label: "Tools available today", value: "100+" },
-  { label: "Workstation modes", value: "3" },
+  { label: "Tools available today", value: "310+" },
+  { label: "Daily Pro tool runs", value: "Unlimited" },
   { label: "Cost per day", value: GLOBAL_SUBSCRIPTION_DAILY_APPROX },
 ];
 
 const TESTIMONIALS = [
   {
     quote:
-      "I can start in a tool, open the result in a workstation, and keep editing in one flow.",
-    role: "Creator workflow user",
+      "I can move through several tools in one session without stopping after the second task.",
+    role: "Frequent creator",
   },
   {
     quote:
-      "Clean downloads are what made this subscription worth it for client work.",
+      "Unlimited access makes more sense for client work because I often need several conversions in one day.",
     role: "Freelancer",
   },
   {
     quote:
-      "Free usage is great, but modular workstations plus saved presets made our process much faster.",
-    role: "Weekly power user",
+      "One plan across the full library is much simpler than deciding which tool category I need beforehand.",
+    role: "Tool power user",
   },
 ];
 
@@ -123,7 +122,7 @@ function PricingPageContent() {
     if (searchParams.get("success") === "1") {
       setMessage({
         type: "success",
-        text: "Subscription successful. Finish account setup to activate saving features.",
+        text: "Subscription successful. Finish account setup to activate unlimited tool access.",
       });
     } else if (searchParams.get("canceled") === "1") {
       setMessage({ type: "error", text: "Checkout was canceled. You can try again anytime." });
@@ -250,7 +249,7 @@ function PricingPageContent() {
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-zinc-900">Simple pricing. Clear value.</h1>
           <p className="mt-4 text-xl text-zinc-600 max-w-2xl mx-auto">
-            Free users can use tools, workstations, and previews. Subscribers unlock clean downloads and saving.
+            Use any tool twice free every 24 hours. Subscribe for unlimited usage across the entire VCM tool library.
           </p>
         </div>
 
@@ -309,12 +308,12 @@ function PricingPageContent() {
         </section>
 
         <section className="mt-10">
-          <h3 className="text-2xl font-bold text-zinc-900 mb-4">Free vs Pro Save</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 mb-4">Free vs Pro Unlimited</h3>
           <div className="rounded-2xl bg-white border border-zinc-200 overflow-hidden">
             <div className="grid grid-cols-3 bg-zinc-100 text-sm font-semibold text-zinc-700">
               <div className="px-4 py-3">Feature</div>
               <div className="px-4 py-3 text-center">Free</div>
-              <div className="px-4 py-3 text-center">VCM Pro Save</div>
+              <div className="px-4 py-3 text-center">VCM Pro Unlimited</div>
             </div>
             {COMPARISON_ROWS.map((row) => (
               <div key={row.label} className="grid grid-cols-3 border-t border-zinc-100 text-sm">
@@ -331,15 +330,15 @@ function PricingPageContent() {
           <div className="grid md:grid-cols-3 gap-4">
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">Weekly creators</p>
-              <p className="text-sm text-zinc-600 mt-2">You want to move from output to polished final file without switching platforms.</p>
+              <p className="text-sm text-zinc-600 mt-2">You regularly need more than two tool runs in a focused creation session.</p>
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">Freelancers & agencies</p>
-              <p className="text-sm text-zinc-600 mt-2">You need clean downloads and reusable setup for client delivery.</p>
+              <p className="text-sm text-zinc-600 mt-2">You need repeated conversions, analysis, and exports for client delivery.</p>
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">System builders</p>
-              <p className="text-sm text-zinc-600 mt-2">You want modular workstations, widgets, and persistent workflows across teams.</p>
+              <p className="text-sm text-zinc-600 mt-2">You use several different utilities and want one predictable subscription.</p>
             </div>
           </div>
         </section>
@@ -357,9 +356,9 @@ function PricingPageContent() {
         </section>
 
         <section className="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
-          <h3 className="text-2xl font-bold text-zinc-900">If you use tools weekly, this pays for itself</h3>
+          <h3 className="text-2xl font-bold text-zinc-900">If two daily runs slow you down, remove the limit</h3>
           <p className="mt-2 text-zinc-700">
-            Free users get creation and previews. Subscribers get clean downloads, saved presets, and saved workspace outputs.
+            Pro gives your account unlimited daily usage across all available tools for one monthly price.
           </p>
           <button
             onClick={handleSubscribe}
@@ -370,7 +369,7 @@ function PricingPageContent() {
                 : "bg-zinc-200 text-zinc-400 cursor-not-allowed"
             }`}
           >
-            {isLoading ? "Redirecting..." : "Start Pro Save"}
+            {isLoading ? "Redirecting..." : "Get Unlimited Access"}
           </button>
         </section>
 
@@ -400,7 +399,7 @@ function PricingPageContent() {
                 : "bg-zinc-700 text-zinc-400 cursor-not-allowed"
             }`}
           >
-            {isLoading ? "Redirecting..." : "Subscribe to VCM Pro Save"}
+            {isLoading ? "Redirecting..." : "Subscribe to Pro Unlimited"}
           </button>
         </section>
       </div>
@@ -422,7 +421,7 @@ function PricingPageContent() {
             }`}
           >
             {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {isLoading ? "Redirecting..." : "Subscribe"}
+            {isLoading ? "Redirecting..." : "Get Unlimited Access"}
           </button>
         </div>
       </div>

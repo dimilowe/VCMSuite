@@ -121,8 +121,6 @@ interface ToolFromAPI {
   icon: string;
 }
 
-let cachedTools: { name: string; href: string; icon: LucideIcon }[] | null = null;
-
 export function HeroSearch() {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -134,12 +132,6 @@ export function HeroSearch() {
   const router = useRouter();
 
   useEffect(() => {
-    if (cachedTools) {
-      setToolSuggestions(cachedTools);
-      setIsLoading(false);
-      return;
-    }
-
     fetch("/api/tools/search")
       .then(res => res.json())
       .then(data => {
@@ -148,7 +140,6 @@ export function HeroSearch() {
           href: `/tools/${tool.slug}`,
           icon: iconMap[tool.icon] || Wrench
         }));
-        cachedTools = tools;
         setToolSuggestions(tools);
       })
       .catch(err => {
