@@ -62,7 +62,7 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', 'G-0SGBDR0QMG');
+                gtag('config', 'G-0SGBDR0QMG', { send_page_view: false });
               `}
             </Script>
             <Script id="ops-page-view" strategy="afterInteractive">

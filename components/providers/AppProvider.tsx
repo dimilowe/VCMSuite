@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import { useUIStore } from '@/lib/state/uiStore';
 import { AuthModal } from '@/components/auth-modal';
 import UpgradeModal from '@/components/modals/UpgradeModal';
 import type { UserTier } from '@/lib/pricing/types';
 import type { CloudId, EntitlementTier, CloudEntitlementsMap } from '@/lib/types/cloudEntitlements';
 import { DailyToolUsageGate } from '@/components/monetization/DailyToolUsageGate';
+import { GoogleAnalyticsPageView } from '@/components/providers/GoogleAnalyticsPageView';
 
 interface AppProviderProps {
   children: React.ReactNode;
@@ -105,6 +107,9 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
 
   return (
     <>
+      <Suspense fallback={null}>
+        <GoogleAnalyticsPageView />
+      </Suspense>
       <DailyToolUsageGate userTier={resolvedTier} ready={entitlementsReady}>{children}</DailyToolUsageGate>
       <AuthModal
         isOpen={isAuthModalOpen}
