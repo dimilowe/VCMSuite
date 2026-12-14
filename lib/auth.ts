@@ -1,4 +1,4 @@
-import { query } from './db';
+import { query, withTransaction } from './db';
 import bcrypt from 'bcryptjs';
 import type { SubscriptionTier } from './pricing/types';
 
@@ -17,6 +17,7 @@ function normalizeEmail(email: string): string {
 type UsersSchemaSupport = {
   hasIsAdmin: boolean;
   hasSubscriptionTier: boolean;
+  hasClerkUserId: boolean;
 };
 
 type ProfilesSchemaSupport = {
@@ -34,7 +35,7 @@ async function getUsersSchemaSupport(): Promise<UsersSchemaSupport> {
        FROM information_schema.columns
        WHERE table_schema = 'public'
          AND table_name = 'users'
-         AND column_name IN ('is_admin', 'subscription_tier')`
+         AND column_name IN ('is_admin', 'subscription_tier', 'clerk_user_id')`
     )
       .then((result) => {
         const columns = new Set(
@@ -45,6 +46,7 @@ async function getUsersSchemaSupport(): Promise<UsersSchemaSupport> {
         return {
           hasIsAdmin: columns.has('is_admin'),
           hasSubscriptionTier: columns.has('subscription_tier'),
+          hasClerkUserId: columns.has('clerk_user_id'),
         };
       })
       .catch((error) => {
@@ -223,4 +225,70 @@ export async function findOrCreateUserByEmail(email: string): Promise<User> {
   const mapped = mapUserRow(newUserResult.rows[0], userSchema);
   await ensureProfileRow(mapped.id, normalizedEmail);
   return mapped;
+}
+
+export async function findOrCreateUserByClerkIdentity(
+  clerkUserId: string,
+  email: string
+): Promise<User> {
+  const normalizedEmail = normalizeEmail(email);
+  const schema = await getUsersSchemaSupport();
+  const selectedColumns = [
+    'id',
+    'email',
+    'created_at',
+    ...(schema.hasIsAdmin ? ['is_admin'] : []),
+    ...(schema.hasSubscriptionTier ? ['subscription_tier'] : []),
+  ].join(', ');
+
+  const user = await withTransaction(async (db) => {
+    await db.query(
+      'SELECT pg_advisory_xact_lock(hashtext($1))',
+      [`clerk-email:${normalizedEmail}`]
+    );
+
+    if (schema.hasClerkUserId) {
+      const byClerkId = await db.query(
+        `SELECT ${selectedColumns} FROM users WHERE clerk_user_id = $1 LIMIT 1 FOR UPDATE`,
+        [clerkUserId]
+      );
+      if (byClerkId.rows[0]) return mapUserRow(byClerkId.rows[0], schema);
+    }
+
+    const byEmail = await db.query(
+      `SELECT ${selectedColumns}${schema.hasClerkUserId ? ', clerk_user_id' : ''}
+       FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1 FOR UPDATE`,
+      [normalizedEmail]
+    );
+
+    if (byEmail.rows[0]) {
+      const row = byEmail.rows[0] as Record<string, unknown>;
+      if (schema.hasClerkUserId && row.clerk_user_id && row.clerk_user_id !== clerkUserId) {
+        throw new Error('This email is already linked to a different sign-in identity.');
+      }
+      if (schema.hasClerkUserId && !row.clerk_user_id) {
+        await db.query(
+          'UPDATE users SET clerk_user_id = $1 WHERE id = $2 AND clerk_user_id IS NULL',
+          [clerkUserId, row.id]
+        );
+      }
+      return mapUserRow(row, schema);
+    }
+
+    const insertColumns = schema.hasClerkUserId
+      ? 'email, clerk_user_id'
+      : 'email';
+    const insertValues = schema.hasClerkUserId ? '$1, $2' : '$1';
+    const params = schema.hasClerkUserId
+      ? [normalizedEmail, clerkUserId]
+      : [normalizedEmail];
+    const inserted = await db.query(
+      `INSERT INTO users (${insertColumns}) VALUES (${insertValues}) RETURNING ${selectedColumns}`,
+      params
+    );
+    return mapUserRow(inserted.rows[0], schema);
+  });
+
+  await ensureProfileRow(user.id, normalizedEmail);
+  return user;
 }

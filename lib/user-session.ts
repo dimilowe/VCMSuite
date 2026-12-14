@@ -5,6 +5,7 @@ export interface UserSessionData {
   email: string;
   isLoggedIn: boolean;
   isAdmin?: boolean;
+  clerkUserId?: string;
 }
 
 export const userSessionOptions: SessionOptions = {

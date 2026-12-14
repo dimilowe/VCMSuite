@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { clerkClient, clerkMiddleware } from "@clerk/nextjs/server";
+import { sealData, unsealData } from "iron-session";
+import { findOrCreateUserByClerkIdentity } from "@/lib/auth";
+import { userSessionOptions, type UserSessionData } from "@/lib/user-session";
+import { claimPendingGlobalSubscriptions } from "@/lib/subscription/pending";
 import { normalizePathname } from "@/lib/seo/urlNormalization";
 import { recordApiInvocation } from "@/lib/ops/metrics";
 
@@ -74,6 +79,10 @@ declare global {
 
 const apiRateLimitState = globalThis.__vcmApiActionRateLimit ?? new Map<string, RateLimitEntry>();
 globalThis.__vcmApiActionRateLimit = apiRateLimitState;
+
+function continueRequest(request: NextRequest): NextResponse {
+  return NextResponse.next({ request: { headers: request.headers } });
+}
 
 function normalizeRateLimitPath(pathname: string): string {
   return pathname
@@ -150,7 +159,7 @@ function cleanupRateLimitState(): void {
   }
 }
 
-export default function proxy(request: NextRequest) {
+function handleRequest(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const method = request.method.toUpperCase();
 
@@ -224,7 +233,7 @@ export default function proxy(request: NextRequest) {
   }
 
   if (UPLOAD_API_BYPASS_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
-    return NextResponse.next();
+    return continueRequest(request);
   }
 
   if (pathname.startsWith("/api/")) {
@@ -263,7 +272,7 @@ export default function proxy(request: NextRequest) {
       }
     }
 
-    return NextResponse.next();
+    return continueRequest(request);
   }
 
   if (
@@ -272,7 +281,7 @@ export default function proxy(request: NextRequest) {
     pathname.includes(".") ||
     pathname === "/favicon.ico"
   ) {
-    return NextResponse.next();
+    return continueRequest(request);
   }
 
   const normalizedPathname = normalizePathname(pathname);
@@ -282,15 +291,91 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  const response = NextResponse.next();
+  const response = continueRequest(request);
 
   response.headers.set("x-pathname", normalizedPathname);
 
   return response;
 }
 
+const USER_SESSION_COOKIE = userSessionOptions.cookieName;
+const USER_SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
+
+async function createClerkSessionCookie(clerkUserId: string): Promise<string | null> {
+  try {
+    const clerk = await clerkClient();
+    const clerkUser = await clerk.users.getUser(clerkUserId);
+    const primaryEmail = clerkUser.emailAddresses.find(
+      (email) => email.id === clerkUser.primaryEmailAddressId
+    );
+    if (!primaryEmail || primaryEmail.verification?.status !== "verified") return null;
+
+    const localUser = await findOrCreateUserByClerkIdentity(clerkUserId, primaryEmail.emailAddress);
+    try {
+      await claimPendingGlobalSubscriptions({
+        userId: localUser.id,
+        email: localUser.email,
+      });
+    } catch (error) {
+      console.error("[auth] Failed to claim pending subscriptions:", error);
+    }
+    const session: UserSessionData = {
+      userId: localUser.id,
+      email: localUser.email,
+      isLoggedIn: true,
+      isAdmin: Boolean(localUser.is_admin),
+      clerkUserId,
+    };
+    return sealData(session, {
+      password: userSessionOptions.password,
+      ttl: USER_SESSION_TTL_SECONDS,
+    });
+  } catch (error) {
+    console.error("[auth] Failed to link Clerk identity to local account:", error);
+    return null;
+  }
+}
+
+export default clerkMiddleware(async (auth, request) => {
+  const { userId: clerkUserId } = await auth();
+  const existingCookie = request.cookies.get(USER_SESSION_COOKIE)?.value;
+  let sealedSession: string | null = null;
+
+  if (clerkUserId && existingCookie) {
+    try {
+      const existingSession = await unsealData<UserSessionData>(existingCookie, {
+        password: userSessionOptions.password,
+        ttl: USER_SESSION_TTL_SECONDS,
+      });
+      if (existingSession.clerkUserId === clerkUserId && existingSession.isLoggedIn) {
+        sealedSession = existingCookie;
+      }
+    } catch {
+      // Expired or invalid legacy sessions are replaced from the verified Clerk identity.
+    }
+  }
+
+  if (clerkUserId && !sealedSession) {
+    sealedSession = await createClerkSessionCookie(clerkUserId);
+  }
+
+  if (sealedSession) {
+    request.cookies.set(USER_SESSION_COOKIE, sealedSession);
+  } else {
+    request.cookies.delete(USER_SESSION_COOKIE);
+  }
+
+  const response = handleRequest(request);
+  if (sealedSession) {
+    response.cookies.set(USER_SESSION_COOKIE, sealedSession, userSessionOptions.cookieOptions);
+  } else {
+    response.cookies.delete(USER_SESSION_COOKIE);
+  }
+  return response;
+});
+
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|api/producer-tag|api/vocal-melody-extractor|api/audio-to-midi|api/audio-key-detector|api/chord-progression-finder|api/workspace/upload|api/upload|api/admin/upload|api/pdf/merge|api/pdf/split).*)",
+    "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 };

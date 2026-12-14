@@ -101,11 +101,6 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
     return () => document.removeEventListener('click', onClick);
   }, [openUpgradeModal, resolvedTier]);
 
-  const handleAuthSuccess = (userId: string) => {
-    closeAuthModal();
-    window.location.reload();
-  };
-
   const mappedFeature = upgradeFeature === 'export' ? 'exports' : upgradeFeature;
 
   return (
@@ -114,7 +109,6 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={closeAuthModal}
-        onSuccess={handleAuthSuccess}
       />
       <UpgradeModal
         isOpen={isUpgradeModalOpen}

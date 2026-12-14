@@ -6,6 +6,7 @@ import GoogleTranslate from "@/components/GoogleTranslate";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { useState, useRef, useEffect } from "react";
+import { useClerk } from "@clerk/nextjs";
 
 interface ResourceItem {
   label: string;
@@ -107,6 +108,7 @@ export function Navbar() {
   const navRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { items, removeFromCart, itemCount, totalPrice } = useCart();
+  const { signOut } = useClerk();
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -448,15 +450,11 @@ export function Navbar() {
                               setIsLoggingOut(true);
                               setIsProfileOpen(false);
                               try {
-                                const response = await fetch('/api/auth/logout', { method: 'POST' });
-                                if (!response.ok) {
-                                  console.error('Logout failed:', response.statusText);
-                                }
+                                await signOut({ redirectUrl: "/" });
                               } catch (error) {
                                 console.error('Logout error:', error);
+                                setIsLoggingOut(false);
                               }
-                              setIsLoggedIn(false);
-                              window.location.href = '/';
                             }}
                             disabled={isLoggingOut}
                             className="w-full"

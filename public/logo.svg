@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="VCM Suite">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#brand)"/>
+  <path d="m24 9 3.1 9.9L37 22l-9.9 3.1L24 35l-3.1-9.9L11 22l9.9-3.1L24 9Z" fill="#fff"/>
+  <circle cx="35" cy="12" r="2" fill="#fff" opacity=".9"/>
+  <text x="58" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18181b">VCM Suite</text>
+</svg>

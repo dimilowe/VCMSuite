@@ -3,9 +3,8 @@ import { cookies } from "next/headers";
 import { UserSessionData, userSessionOptions } from "@/lib/user-session";
 import { redirect } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { PasswordChangeForm } from "@/components/PasswordChangeForm";
-import { EmailChangeForm } from "@/components/EmailChangeForm";
 import { SubscriptionLinkForm } from "@/components/SubscriptionLinkForm";
+import { ClerkAccountProfile } from "@/components/account/ClerkAccountProfile";
 import { query } from "@/lib/db";
 import type { Metadata } from "next";
 
@@ -58,25 +57,13 @@ export default async function SettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Email Update */}
         <Card>
           <CardHeader>
-            <CardTitle>Change Email Address</CardTitle>
-            <CardDescription>Update the email address associated with your account</CardDescription>
+            <CardTitle>Sign-in and profile</CardTitle>
+            <CardDescription>Manage your email, password, and account profile with Clerk.</CardDescription>
           </CardHeader>
           <CardContent>
-            <EmailChangeForm currentEmail={user.email} />
-          </CardContent>
-        </Card>
-
-        {/* Password Change */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Change Password</CardTitle>
-            <CardDescription>Update your password to keep your account secure</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <PasswordChangeForm />
+            <ClerkAccountProfile />
           </CardContent>
         </Card>
 

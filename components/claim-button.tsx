@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
-import { useRouter } from "next/navigation";
 
 interface Product {
   id: string;
@@ -34,7 +33,6 @@ export function ClaimButton({ product, orderBump = null }: ClaimButtonProps) {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [includeOrderBump, setIncludeOrderBump] = useState(false);
-  const router = useRouter();
 
   const isFree = product.price_type === "free";
   const hasExternalUrl = product.external_url && product.external_url.trim() !== "";
@@ -87,22 +85,6 @@ export function ClaimButton({ product, orderBump = null }: ClaimButtonProps) {
     }
   };
 
-  const handleAuthSuccess = async (userId: string) => {
-    try {
-      const response = await fetch("/api/claim-free", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId: product.id, userId }),
-      });
-
-      if (response.ok) {
-        router.push("/dashboard");
-      }
-    } catch (error) {
-      console.error("Claim error:", error);
-    }
-  };
-
   return (
     <>
       {showOrderBump && orderBump && (
@@ -147,7 +129,7 @@ export function ClaimButton({ product, orderBump = null }: ClaimButtonProps) {
         <AuthModal
           isOpen={showAuthModal}
           onClose={() => setShowAuthModal(false)}
-          onSuccess={handleAuthSuccess}
+          returnTo={`/claim-free?productId=${encodeURIComponent(product.id)}`}
         />
       )}
     </>

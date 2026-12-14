@@ -5,7 +5,7 @@ import { getIronSession } from "iron-session";
 import { cookies } from "next/headers";
 import { UserSessionData, userSessionOptions } from "@/lib/user-session";
 import { SessionManager } from "@/components/SessionManager";
-import { LoginForm } from "@/components/LoginForm";
+import { ClaimPendingPurchases } from "@/components/ClaimPendingPurchases";
 import type { Metadata } from "next";
 import { getEntitledProductsForUser, type EntitledProduct } from "@/lib/products/entitlements";
 
@@ -69,7 +69,7 @@ function ProductCardItem({ item }: { item: EntitledProduct }) {
   );
 }
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ success?: string; session_id?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ success?: string; session_id?: string; claimPurchases?: string }> }) {
   const params = await searchParams;
   const session = await getIronSession<UserSessionData>(await cookies(), userSessionOptions);
   
@@ -85,7 +85,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         {params.session_id ? (
           <SessionManager sessionId={params.session_id} />
         ) : (
-          <LoginForm />
+          <div className="mx-auto max-w-md rounded-xl border border-zinc-200 bg-white p-6 text-center shadow-sm">
+            <p className="mb-4 text-muted-foreground">Sign in to view your purchases and saved work.</p>
+            <Link
+              href="/login?redirect_url=%2Fdashboard"
+              className="inline-flex h-10 w-full items-center justify-center rounded-md bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600"
+            >
+              Sign In
+            </Link>
+          </div>
         )}
       </div>
     );
@@ -120,6 +128,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </p>
         </div>
       )}
+
+      {params.claimPurchases === "true" && <ClaimPendingPurchases />}
 
       {entitlements.length === 0 ? (
         <Card>
