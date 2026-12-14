@@ -21,16 +21,32 @@ const EXCLUDED_PATH_PREFIXES = [
   "/workspace",
   "/claim-free",
   "/forgot-password",
+  "/forgot-username",
   "/reset-password",
+];
+
+const EXCLUDED_PATHS = new Set([
+  "/offers",
+  "/tools/vocal-melody-extractor",
+]);
+
+const EXCLUDED_PATH_SUBTREES = [
+  "/courses/",
 ];
 
 function toSameSiteUrl(value: string, siteOrigin: string): string | null {
   try {
     const parsed = new URL(value, siteOrigin);
     if (parsed.origin !== siteOrigin || parsed.search || parsed.hash) return null;
-    if (EXCLUDED_PATH_PREFIXES.some(
-      (prefix) => parsed.pathname === prefix || parsed.pathname.startsWith(`${prefix}/`)
-    )) {
+    const pathname = parsed.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+    if (
+      EXCLUDED_PATH_PREFIXES.some(
+        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+      ) ||
+      EXCLUDED_PATHS.has(pathname) ||
+      EXCLUDED_PATH_SUBTREES.some((prefix) => pathname.startsWith(prefix)) ||
+      /^\/tools\/resource-box\/[^/]+\/(?:embed|success)$/.test(pathname)
+    ) {
       return null;
     }
     return parsed.toString();
