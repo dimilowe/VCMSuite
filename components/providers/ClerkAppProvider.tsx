@@ -1,7 +1,6 @@
 "use client";
 
 import { ClerkProvider } from "@clerk/nextjs";
-import { useEffect, useState } from "react";
 
 export function ClerkAppProvider({
   children,
@@ -10,12 +9,6 @@ export function ClerkAppProvider({
   children: React.ReactNode;
   publishableKey?: string;
 }) {
-  const [origin, setOrigin] = useState("");
-
-  useEffect(() => {
-    setOrigin(window.location.origin);
-  }, []);
-
   return (
     <ClerkProvider
       publishableKey={publishableKey}
@@ -24,11 +17,6 @@ export function ClerkAppProvider({
       signInUrl="/login"
       signUpUrl="/signup"
       appearance={{
-        options: {
-          logoPlacement: "inside",
-          logoLinkUrl: origin || "/",
-          logoImageUrl: origin ? `${origin}/logo.svg` : undefined,
-        },
         variables: {
           colorPrimary: "#f97316",
           colorForeground: "#18181b",
