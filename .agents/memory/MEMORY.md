@@ -1,0 +1,1 @@
+- [Clerk account linking](clerk-account-linking.md) — Match verified Clerk email to the existing local user and preserve that user's data.

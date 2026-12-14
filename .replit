@@ -43,3 +43,8 @@ build = ["sh", "-lc", "bash python/install_python_deps.sh && npm run build"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-f30af4dd-a772-4dc8-a189-f2a1bb5e1621"
+
+[userenv]
+
+[userenv.production]
+NEXT_PUBLIC_CLERK_PROXY_URL = "/api/__clerk"

@@ -9,8 +9,7 @@ import { FeedbackDialog } from "@/components/FeedbackDialog";
 import SiteFooter from "@/components/SiteFooter";
 import { FeedbackLauncherButton } from "@/components/FeedbackLauncherButton";
 import { getSiteUrl } from "@/lib/site-url";
-import { ClerkProvider } from "@clerk/nextjs";
-import { shadcn } from "@clerk/themes";
+import { ClerkAppProvider } from "@/components/providers/ClerkAppProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 const SUNSET_MODE = false;
@@ -93,52 +92,7 @@ export default function RootLayout({
         )}
       </head>
       <body className={inter.className}>
-        <ClerkProvider
-          publishableKey={process.env.CLERK_PUBLISHABLE_KEY}
-          dynamic
-          signInUrl="/login"
-          signUpUrl="/signup"
-          appearance={{
-            theme: shadcn,
-            options: {
-              logoPlacement: "inside",
-              logoLinkUrl: getSiteUrl(),
-              logoImageUrl: `${getSiteUrl()}/logo.svg`,
-            },
-            variables: {
-              colorPrimary: "#f97316",
-              colorForeground: "#18181b",
-              colorMutedForeground: "#71717a",
-              colorBackground: "#ffffff",
-              colorInput: "#ffffff",
-              colorInputForeground: "#18181b",
-              colorDanger: "#dc2626",
-              colorNeutral: "#27272a",
-              fontFamily: "Inter, sans-serif",
-              borderRadius: "0.75rem",
-            },
-            elements: {
-              cardBox: "bg-white rounded-2xl shadow-xl border border-zinc-200",
-              card: "shadow-none",
-              formButtonPrimary: "bg-orange-500 hover:bg-orange-600",
-              footerActionLink: "text-orange-600 hover:text-orange-700",
-            },
-          }}
-          localization={{
-            signIn: {
-              start: {
-                title: "Welcome back",
-                subtitle: "Sign in to access your VCM Suite account",
-              },
-            },
-            signUp: {
-              start: {
-                title: "Create your account",
-                subtitle: "Sign up for free. No purchase required.",
-              },
-            },
-          }}
-        >
+        <ClerkAppProvider publishableKey={process.env.CLERK_PUBLISHABLE_KEY}>
           {SUNSET_MODE ? (
             <main className="min-h-screen">{children}</main>
           ) : (
@@ -156,7 +110,7 @@ export default function RootLayout({
               </AppProvider>
             </CartProvider>
           )}
-        </ClerkProvider>
+        </ClerkAppProvider>
       </body>
     </html>
   );

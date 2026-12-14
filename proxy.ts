@@ -355,7 +355,10 @@ export default clerkMiddleware(async (auth, request) => {
     }
   }
 
-  if (clerkUserId && !sealedSession) {
+  if (
+    clerkUserId &&
+    (!sealedSession || request.nextUrl.pathname === "/api/auth/session")
+  ) {
     sealedSession = await createClerkSessionCookie(clerkUserId);
   }
 
@@ -376,6 +379,6 @@ export default clerkMiddleware(async (auth, request) => {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/__clerk).*)",
   ],
 };

@@ -252,7 +252,21 @@ export async function findOrCreateUserByClerkIdentity(
         `SELECT ${selectedColumns} FROM users WHERE clerk_user_id = $1 LIMIT 1 FOR UPDATE`,
         [clerkUserId]
       );
-      if (byClerkId.rows[0]) return mapUserRow(byClerkId.rows[0], schema);
+      if (byClerkId.rows[0]) {
+        const row = byClerkId.rows[0] as Record<string, unknown>;
+        if (String(row.email).toLowerCase() !== normalizedEmail) {
+          const emailOwner = await db.query(
+            "SELECT id FROM users WHERE LOWER(email) = LOWER($1) AND id <> $2 LIMIT 1",
+            [normalizedEmail, row.id]
+          );
+          if (emailOwner.rows[0]) {
+            throw new Error("This verified email is already attached to another VCM Suite account.");
+          }
+          await db.query("UPDATE users SET email = $1 WHERE id = $2", [normalizedEmail, row.id]);
+          row.email = normalizedEmail;
+        }
+        return mapUserRow(row, schema);
+      }
     }
 
     const byEmail = await db.query(
