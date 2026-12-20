@@ -8,18 +8,10 @@ import { startUnlimitedToolsCheckout } from "@/lib/pricing/startCheckout";
 export default function SaveUpgradeSection() {
   const searchParams = useSearchParams();
   const isEmbedMode = searchParams?.get("embed") === "1";
-  const [showStickyBar, setShowStickyBar] = useState(false);
   const [isFree, setIsFree] = useState(false);
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const onScroll = () => setShowStickyBar(window.scrollY > 280);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     let canceled = false;
@@ -77,19 +69,6 @@ export default function SaveUpgradeSection() {
           {error && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{error}</p>}
         </div>
       </section>
-
-      {showStickyBar && (
-        <div className="pointer-events-none fixed bottom-24 inset-x-0 z-40">
-          <div className="mx-auto max-w-4xl px-4">
-            <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-              <p className="text-sm text-gray-800"><span className="font-semibold">Need AI or advanced media tools?</span> Pro unlocks eligible subscription-gated tools.</p>
-              <button onClick={subscribe} disabled={loading} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60">
-                {loading ? "Opening…" : "Get Pro Access"}<ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
