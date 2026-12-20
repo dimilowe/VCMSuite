@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getIronSession } from 'iron-session';
 import { cookies } from 'next/headers';
 import { getToolBySlug, ToolRecord } from '@/lib/toolsRepo';
-import { gateTool, type GateResult, type ToolAccess } from '@/lib/entitlements/gate';
+import { type GateResult, type ToolAccess } from '@/lib/entitlements/gate';
+import { gateToolBySlug, isCostGatedToolSlug } from '@/lib/entitlements/toolAccessPolicy';
 import { getCloudEntitlementsForUser } from '@/lib/cloudEntitlements';
 import type { CloudEntitlement, CloudId, EntitlementTier } from '@/lib/types/cloudEntitlements';
 import { recordApiInvocation } from '@/lib/ops/metrics';
@@ -144,7 +145,7 @@ export function withToolGate(handler: GatedHandler) {
     const isLoggedIn = !!session.userId;
 
     let entitlements: CloudEntitlement[] = [];
-    if (isLoggedIn && session.userId) {
+    if (isLoggedIn && session.userId && isCostGatedToolSlug(slug)) {
       entitlements = await getCloudEntitlementsForUser(session.userId);
     }
 
@@ -153,7 +154,7 @@ export function withToolGate(handler: GatedHandler) {
       required_tier: (tool.requiredTier ?? 'free') as EntitlementTier
     };
 
-    const gate = gateTool({
+    const gate = gateToolBySlug(slug, {
       tool: toolAccess,
       entitlements,
       isLoggedIn
@@ -201,7 +202,7 @@ export async function gateToolForRequest(
   const isLoggedIn = !!session.userId;
 
   let entitlements: CloudEntitlement[] = [];
-  if (isLoggedIn && session.userId) {
+  if (isLoggedIn && session.userId && isCostGatedToolSlug(slug)) {
     entitlements = await getCloudEntitlementsForUser(session.userId);
   }
 
@@ -210,7 +211,7 @@ export async function gateToolForRequest(
     required_tier: (tool.requiredTier ?? 'free') as EntitlementTier
   };
 
-  const gate = gateTool({
+  const gate = gateToolBySlug(slug, {
     tool: toolAccess,
     entitlements,
     isLoggedIn

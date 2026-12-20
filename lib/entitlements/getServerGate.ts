@@ -2,7 +2,8 @@ import { getIronSession } from "iron-session";
 import { cookies } from "next/headers";
 import { UserSessionData, userSessionOptions } from "@/lib/user-session";
 import { getCloudEntitlementsForUser } from "@/lib/cloudEntitlements";
-import { gateTool, GateResult, ToolAccess } from "./gate";
+import { GateResult, ToolAccess } from "./gate";
+import { gateToolBySlug, isCostGatedToolSlug } from "./toolAccessPolicy";
 import { getToolBySlug, ToolRecord } from "@/lib/toolsRepo";
 import type { CloudEntitlement, CloudId, EntitlementTier } from "@/lib/types/cloudEntitlements";
 
@@ -33,7 +34,9 @@ export async function getServerGate(params: ServerGateParams): Promise<ServerGat
     
     if (session.isLoggedIn && session.userId) {
       isLoggedIn = true;
-      entitlements = await getCloudEntitlementsForUser(parseInt(session.userId, 10));
+      if (isCostGatedToolSlug(slug)) {
+        entitlements = await getCloudEntitlementsForUser(parseInt(session.userId, 10));
+      }
     }
   } catch (error) {
     console.error("[ServerGate] Error getting session:", error);
@@ -41,7 +44,7 @@ export async function getServerGate(params: ServerGateParams): Promise<ServerGat
   
   const toolAccess: ToolAccess = { required_clouds, required_tier };
   
-  const gate = gateTool({
+  const gate = gateToolBySlug(slug, {
     tool: toolAccess,
     entitlements,
     isLoggedIn

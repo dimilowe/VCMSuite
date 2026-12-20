@@ -57,11 +57,12 @@ export function gateTool(params: {
   tool: ToolAccess;
   entitlements: CloudEntitlement[] | undefined;
   isLoggedIn: boolean;
+  forceEntitlementCheck?: boolean;
 }): GateResult {
-  const { tool, entitlements, isLoggedIn } = params;
+  const { tool, entitlements, isLoggedIn, forceEntitlementCheck = false } = params;
   const cloudIds = tool.required_clouds;
 
-  if (FREE_TOOLS_MODE) {
+  if (FREE_TOOLS_MODE && !forceEntitlementCheck) {
     return {
       allowed: true,
       reason: 'allowed',

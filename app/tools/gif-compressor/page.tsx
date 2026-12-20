@@ -9,7 +9,6 @@ import PostResultUpsell from '@/components/PostResultUpsell';
 import { useToolPresets, type ToolPresetRecord } from '@/lib/hooks/useToolPresets';
 import { GLOBAL_SUBSCRIPTION_SHORT_LABEL } from '@/lib/pricing/globalPlan';
 import { ToolPresetBar } from '@/components/presets/ToolPresetBar';
-import { useUIStore } from '@/lib/state/uiStore';
 
 type CompressionLevel = 'light' | 'balanced' | 'max';
 
@@ -37,7 +36,6 @@ export default function GifCompressorPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [presetName, setPresetName] = useState('');
-  const { userTier, openUpgradeModal } = useUIStore();
   const { presets, savingPreset, savePreset } = useToolPresets<GifPresetJson>({
     toolId: 'gif-compressor',
     originCloudId: 'creation',
@@ -120,10 +118,6 @@ export default function GifCompressorPage() {
 
   const handleDownload = () => {
     if (result) {
-      if (userTier === 'free') {
-        openUpgradeModal('exports', 'starter');
-        return;
-      }
       window.location.href = `/api/gif-download/${result.jobId}`;
     }
   };

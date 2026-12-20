@@ -6,7 +6,12 @@ import { getEngineLoader, EngineComponentProps } from '@/lib/engineRegistry';
 import ToolComingSoon from '@/components/engines/ToolComingSoon';
 import { CloudUpsellBlock } from '@/components/clouds/CloudUpsellBlock';
 import UpgradeWall from '@/components/entitlements/UpgradeWall';
-import { gateTool, GateResult, FREE_TOOLS_MODE } from '@/lib/entitlements/gate';
+import { GateResult } from '@/lib/entitlements/gate';
+import {
+  gateToolBySlug,
+  getEffectiveToolAccess,
+  isCostGatedToolSlug,
+} from '@/lib/entitlements/toolAccessPolicy';
 import { hasAccess, cloudSlugToId } from '@/lib/cloudEntitlements.client';
 import type { CloudEntitlement, CloudId, EntitlementTier } from '@/lib/types/cloudEntitlements';
 
@@ -16,13 +21,19 @@ interface ToolPageClientProps {
 }
 
 export default function ToolPageClient({ tool, hasEngine }: ToolPageClientProps) {
+  const costGated = isCostGatedToolSlug(tool.slug);
   const [EngineComponent, setEngineComponent] = useState<ComponentType<EngineComponentProps> | null>(null);
   const [loading, setLoading] = useState(hasEngine);
   const [entitlements, setEntitlements] = useState<CloudEntitlement[]>([]);
-  const [entitlementsLoading, setEntitlementsLoading] = useState(true);
+  const [entitlementsLoading, setEntitlementsLoading] = useState(costGated);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
+    if (!costGated) {
+      setEntitlementsLoading(false);
+      return;
+    }
+
     fetch('/api/user/entitlements')
       .then(res => res.json())
       .then(data => {
@@ -33,7 +44,7 @@ export default function ToolPageClient({ tool, hasEngine }: ToolPageClientProps)
       .catch(() => {
         setEntitlementsLoading(false);
       });
-  }, []);
+  }, [costGated]);
 
   useEffect(() => {
     if (!hasEngine || !tool.engine) {
@@ -60,16 +71,20 @@ export default function ToolPageClient({ tool, hasEngine }: ToolPageClientProps)
   const required_clouds: CloudId[] = (tool.requiredClouds as CloudId[]) || 
     (tool.cloudTags?.map(tag => cloudSlugToId(tag)).filter((id): id is CloudId => id !== null) || []);
   const required_tier: EntitlementTier = (tool.requiredTier as EntitlementTier) || 'free';
+  const effectiveToolAccess = getEffectiveToolAccess(tool.slug, {
+    required_clouds,
+    required_tier,
+  });
 
-  const gateResult: GateResult | null = !entitlementsLoading ? gateTool({
-    tool: { required_clouds, required_tier },
+  const gateResult: GateResult | null = !entitlementsLoading ? gateToolBySlug(tool.slug, {
+    tool: effectiveToolAccess,
     entitlements,
     isLoggedIn
   }) : null;
 
-  const primaryCloudId = required_clouds[0] || null;
-  const canUsePro = FREE_TOOLS_MODE || (primaryCloudId && hasAccess(entitlements, primaryCloudId, 'pro'));
-  const canUseBasic = FREE_TOOLS_MODE || (primaryCloudId && hasAccess(entitlements, primaryCloudId, 'basic'));
+  const primaryCloudId = effectiveToolAccess.required_clouds[0] || null;
+  const canUsePro = !costGated || (primaryCloudId && hasAccess(entitlements, primaryCloudId, 'pro'));
+  const canUseBasic = !costGated || (primaryCloudId && hasAccess(entitlements, primaryCloudId, 'basic'));
 
   if (loading || entitlementsLoading) {
     return (
