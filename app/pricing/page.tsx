@@ -22,88 +22,68 @@ type Plan = {
 
 const GLOBAL_PLAN: Plan = {
   id: "global",
-  name: "VCM Pro Unlimited",
+  name: "VCM Pro Access",
   price: GLOBAL_SUBSCRIPTION_PRICE_LABEL,
   badge: "Single plan",
-  description: "Unlimited daily access to the complete VCM tool library with one subscription.",
+  description: "Access selected AI, third-party API, and advanced media tools with one subscription.",
   gradient: "from-emerald-500 to-teal-600",
   features: [
-    "Unlimited runs across every available VCM tool",
-    "No two-use daily cap",
-    "Converters, generators, analyzers, and utilities included",
+    "Access to subscription-gated AI and API-powered tools",
+    "Access to selected compute-intensive media tools",
+    "Free local and browser-based tools have no daily cap",
     "Use Image, PDF, and Audio Workstations",
-    "Download completed tool outputs",
-    "One plan for your entire account",
+    "Download outputs from available tools",
+    "One plan for eligible VCM tools",
     "Cancel anytime",
   ],
 };
 
 const VALUE_STACK = [
   {
-    title: "Keep working after run two",
+    title: "Unlock paid AI tools",
     detail:
-      "Continue converting, generating, analyzing, and downloading without waiting for the 24-hour window to roll forward.",
+      "Use tools that rely on billed AI providers and other third-party APIs.",
   },
   {
-    title: "Use the entire tool library",
+    title: "Access advanced media tools",
     detail:
-      "One subscription covers every available VCM utility instead of charging separately by tool or category.",
+      "Use selected workflows that require higher compute or storage.",
   },
   {
-    title: "Remove friction from repeat workflows",
+    title: "Keep everyday tools open",
     detail:
-      "Run the same tool repeatedly or move between multiple tools without watching a daily allowance.",
+      "Local and browser-based tools remain available without a daily usage cap.",
   },
 ];
 
 const COMPARISON_ROWS = [
-  { label: "Tool runs per rolling 24 hours", free: "2 total", pro: "Unlimited" },
-  { label: "Use all available tools", free: "Yes, within limit", pro: "Yes, unlimited" },
-  { label: "Use Image/PDF/Audio Workstations", free: "Yes", pro: "Yes" },
-  { label: "Modular widget editing", free: "Yes", pro: "Yes" },
-  { label: "Converters, generators, and analyzers", free: "Within 2-run limit", pro: "Unlimited" },
-  { label: "Download completed outputs", free: "Within 2-run limit", pro: "Unlimited" },
-  { label: "Account-wide access", free: "Daily cap", pro: "Unlimited" },
+  { label: "Local and browser-based tools", free: "Free, no daily cap", pro: "Included" },
+  { label: "Paid AI and API-powered tools", free: "Subscription required", pro: "Included" },
+  { label: "Advanced media processing", free: "Subscription required", pro: "Included" },
+  { label: "Downloads", free: "Available on free tools", pro: "Available on eligible tools" },
+  { label: "Account requirement", free: "Only for account features", pro: "For subscription features" },
   { label: "Monthly price", free: "$0", pro: `$${GLOBAL_SUBSCRIPTION_MONTHLY_PRICE}` },
 ];
 
 const FAQS = [
   {
     q: "Do I need this to use the tools?",
-    a: "No. You can use any available tool twice per rolling 24-hour period for free. Pro removes that daily limit.",
+    a: "No. Local and browser-based tools remain free with no daily use cap. Some paid AI, API-powered, and intensive media tools require a subscription.",
   },
   {
     q: "What happens if I cancel?",
-    a: "You can cancel anytime. Your plan will not renew, and you will return to two free tool runs per rolling 24 hours.",
+    a: "Your free tools remain available. Subscription-gated AI, API, and media tools require an active plan.",
   },
   {
-    q: "What does unlimited access cover?",
-    a: "It covers repeated daily use of every available VCM tool, including converters, generators, analyzers, calculators, and file utilities.",
+    q: "What does Pro access cover?",
+    a: "It unlocks tools assigned to eligible VCM clouds and tiers. Each gated tool shows its access requirement before use.",
   },
 ];
 
 const PROOF_STATS = [
   { label: "Tools available today", value: "310+" },
-  { label: "Daily Pro tool runs", value: "Unlimited" },
+  { label: "Free local tools", value: "No daily cap" },
   { label: "Cost per day", value: GLOBAL_SUBSCRIPTION_DAILY_APPROX },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "I can move through several tools in one session without stopping after the second task.",
-    role: "Frequent creator",
-  },
-  {
-    quote:
-      "Unlimited access makes more sense for client work because I often need several conversions in one day.",
-    role: "Freelancer",
-  },
-  {
-    quote:
-      "One plan across the full library is much simpler than deciding which tool category I need beforehand.",
-    role: "Tool power user",
-  },
 ];
 
 function PricingPageContent() {
@@ -122,7 +102,7 @@ function PricingPageContent() {
     if (searchParams.get("success") === "1") {
       setMessage({
         type: "success",
-        text: "Subscription successful. Finish account setup to activate unlimited tool access.",
+        text: "Subscription successful. Finish account setup to activate your Pro access.",
       });
     } else if (searchParams.get("canceled") === "1") {
       setMessage({ type: "error", text: "Checkout was canceled. You can try again anytime." });
@@ -249,7 +229,7 @@ function PricingPageContent() {
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-zinc-900">Simple pricing. Clear value.</h1>
           <p className="mt-4 text-xl text-zinc-600 max-w-2xl mx-auto">
-            Use any tool twice free every 24 hours. Subscribe for unlimited usage across the entire VCM tool library.
+            Core local tools are free with no daily cap. Subscribe for access to selected AI, API-powered, and advanced media tools.
           </p>
         </div>
 
@@ -308,12 +288,12 @@ function PricingPageContent() {
         </section>
 
         <section className="mt-10">
-          <h3 className="text-2xl font-bold text-zinc-900 mb-4">Free vs Pro Unlimited</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 mb-4">Free tools vs Pro access</h3>
           <div className="rounded-2xl bg-white border border-zinc-200 overflow-hidden">
             <div className="grid grid-cols-3 bg-zinc-100 text-sm font-semibold text-zinc-700">
               <div className="px-4 py-3">Feature</div>
               <div className="px-4 py-3 text-center">Free</div>
-              <div className="px-4 py-3 text-center">VCM Pro Unlimited</div>
+              <div className="px-4 py-3 text-center">VCM Pro Access</div>
             </div>
             {COMPARISON_ROWS.map((row) => (
               <div key={row.label} className="grid grid-cols-3 border-t border-zinc-100 text-sm">
@@ -330,35 +310,23 @@ function PricingPageContent() {
           <div className="grid md:grid-cols-3 gap-4">
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">Weekly creators</p>
-              <p className="text-sm text-zinc-600 mt-2">You regularly need more than two tool runs in a focused creation session.</p>
+              <p className="text-sm text-zinc-600 mt-2">You rely on subscription-gated AI and other provider-backed tools.</p>
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">Freelancers & agencies</p>
-              <p className="text-sm text-zinc-600 mt-2">You need repeated conversions, analysis, and exports for client delivery.</p>
+              <p className="text-sm text-zinc-600 mt-2">You need advanced media workflows for client projects.</p>
             </div>
             <div className="rounded-xl bg-white border border-zinc-200 p-4">
               <p className="font-semibold text-zinc-900">System builders</p>
-              <p className="text-sm text-zinc-600 mt-2">You use several different utilities and want one predictable subscription.</p>
+              <p className="text-sm text-zinc-600 mt-2">You want one subscription for eligible tools across VCM clouds.</p>
             </div>
-          </div>
-        </section>
-
-        <section className="mt-10">
-          <h3 className="text-2xl font-bold text-zinc-900 mb-4">What users say</h3>
-          <div className="grid md:grid-cols-3 gap-4">
-            {TESTIMONIALS.map((item) => (
-              <div key={item.quote} className="rounded-xl bg-white border border-zinc-200 p-4">
-                <p className="text-sm text-zinc-700">&ldquo;{item.quote}&rdquo;</p>
-                <p className="text-xs text-zinc-500 mt-3">{item.role}</p>
-              </div>
-            ))}
           </div>
         </section>
 
         <section className="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
-          <h3 className="text-2xl font-bold text-zinc-900">If two daily runs slow you down, remove the limit</h3>
+          <h3 className="text-2xl font-bold text-zinc-900">Need AI or advanced media tools?</h3>
           <p className="mt-2 text-zinc-700">
-            Pro gives your account unlimited daily usage across all available tools for one monthly price.
+            Pro unlocks selected subscription-gated AI, API-powered, and intensive media tools. Core local tools stay free.
           </p>
           <button
             onClick={handleSubscribe}
@@ -369,7 +337,7 @@ function PricingPageContent() {
                 : "bg-zinc-200 text-zinc-400 cursor-not-allowed"
             }`}
           >
-            {isLoading ? "Redirecting..." : "Get Unlimited Access"}
+            {isLoading ? "Redirecting..." : "Get Pro Access"}
           </button>
         </section>
 
@@ -388,7 +356,7 @@ function PricingPageContent() {
         <section className="mt-10 pb-8 rounded-2xl bg-zinc-900 text-white p-6">
           <h3 className="text-2xl font-bold">Start with one plan. Cancel anytime.</h3>
           <p className="text-zinc-300 mt-2">
-            Use any tool twice free every 24 hours, or upgrade to Pro for unlimited daily access.
+            Core local tools remain free. Subscribe for access to eligible AI and advanced media tools.
           </p>
           <button
             onClick={handleSubscribe}
@@ -399,7 +367,7 @@ function PricingPageContent() {
                 : "bg-zinc-700 text-zinc-400 cursor-not-allowed"
             }`}
           >
-            {isLoading ? "Redirecting..." : "Subscribe to Pro Unlimited"}
+            {isLoading ? "Redirecting..." : "Subscribe to VCM Pro"}
           </button>
         </section>
       </div>
@@ -421,7 +389,7 @@ function PricingPageContent() {
             }`}
           >
             {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {isLoading ? "Redirecting..." : "Get Unlimited Access"}
+            {isLoading ? "Redirecting..." : "Get Pro Access"}
           </button>
         </div>
       </div>

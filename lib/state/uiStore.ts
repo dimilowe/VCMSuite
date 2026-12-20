@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { UserTier } from '@/lib/pricing/types';
 import type { CloudId, CloudEntitlementsMap } from '@/lib/types/cloudEntitlements';
 
-type UpgradeFeature = 'export' | 'exports' | 'heavyTools' | 'heavyTool' | 'ai' | 'workflows' | 'memory' | 'cloud' | 'dailyUsage' | null;
+type UpgradeFeature = 'export' | 'exports' | 'heavyTools' | 'heavyTool' | 'ai' | 'workflows' | 'memory' | 'cloud' | null;
 type Tier = 'starter' | 'basic' | 'pro' | null;
 
 interface UIState {

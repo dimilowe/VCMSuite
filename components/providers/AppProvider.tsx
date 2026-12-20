@@ -81,7 +81,7 @@ export function AppProvider({ children, currentTier = 'free' }: AppProviderProps
         isOpen={isUpgradeModalOpen}
         onClose={closeUpgradeModal}
         currentTier={resolvedTier}
-        requiredFeature={mappedFeature as 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | 'dailyUsage' | undefined}
+        requiredFeature={mappedFeature as 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | undefined}
         targetTier={upgradeRequiredTier || 'starter'}
       />
     </>

@@ -5,13 +5,12 @@ import { X, Lock, Sparkles, Zap, Brain, Download, Workflow } from 'lucide-react'
 import { Button } from '@/components/ui/button';
 import { OFFERS_REGISTRY } from '@/lib/pricing/offersRegistry';
 import type { UserTier } from '@/lib/pricing/types';
-import { startUnlimitedToolsCheckout } from '@/lib/pricing/startCheckout';
 
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentTier: UserTier;
-  requiredFeature?: 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory' | 'dailyUsage';
+  requiredFeature?: 'ai' | 'heavyTools' | 'workflows' | 'exports' | 'memory';
   targetTier?: 'starter' | 'basic' | 'pro';
 }
 
@@ -51,7 +50,6 @@ const FEATURE_TO_TIER: Record<string, 'starter' | 'basic' | 'pro'> = {
   memory: 'starter',
   workflows: 'starter',
   ai: 'pro',
-  dailyUsage: 'pro',
 };
 
 const FEATURE_LABELS: Record<string, string> = {
@@ -60,7 +58,6 @@ const FEATURE_LABELS: Record<string, string> = {
   workflows: 'Workflow Builder',
   exports: 'Clean Downloads',
   memory: 'Memory & History',
-  dailyUsage: 'Unlimited Daily Tool Uses',
 };
 
 export default function UpgradeModal({
@@ -81,10 +78,6 @@ export default function UpgradeModal({
   const handleUpgrade = async () => {
     setIsLoading(true);
     try {
-      if (requiredFeature === 'dailyUsage') {
-        window.location.href = await startUnlimitedToolsCheckout();
-        return;
-      }
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -145,9 +138,7 @@ export default function UpgradeModal({
           </div>
 
           <p className="text-zinc-600 mb-4">
-            {requiredFeature === 'dailyUsage'
-              ? "You've used your 2 free tool uses for today. Upgrade to Pro for unlimited daily access."
-              : requiredFeature
+            {requiredFeature
               ? `${FEATURE_LABELS[requiredFeature]} requires ${offer.label} or higher.`
               : `Take your creator toolkit to the next level.`
             }
