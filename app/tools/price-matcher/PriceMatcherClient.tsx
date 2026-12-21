@@ -42,7 +42,6 @@ export default function PriceMatcherClient() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<SearchResults | null>(null);
-  const [remaining, setRemaining] = useState<number | null>(null);
   const [showStores, setShowStores] = useState(false);
 
   const handleSearch = async () => {
@@ -76,7 +75,6 @@ export default function PriceMatcherClient() {
       }
 
       setResults(data);
-      setRemaining(data.remaining);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
@@ -221,11 +219,6 @@ export default function PriceMatcherClient() {
           )}
         </button>
 
-        {remaining !== null && (
-          <p className="text-center text-xs text-gray-500">
-            {remaining} searches remaining today
-          </p>
-        )}
       </div>
 
       {results && (

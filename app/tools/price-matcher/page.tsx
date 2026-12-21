@@ -1,12 +1,11 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import ExploreMoreTools from "@/components/ExploreMoreTools";
 import PriceMatcherClient from "./PriceMatcherClient";
 
 export const metadata: Metadata = {
-  title: "Free Price Matcher Tool (15/day) | Find the Best Price Online",
+  title: "Free Price Matcher Tool | Find the Best Price Online",
   description:
-    "Paste a product link and instantly find the best price online. Our free price matcher compares results, shows the best deal link, and helps you avoid overpaying. 15 searches/day free. Upgrade for more.",
+    "Paste a product link and instantly find the best price online. Compare results, check direct deal links, and find a better price for free.",
   keywords: [
     "price matcher",
     "price match tool",
@@ -26,9 +25,9 @@ export const metadata: Metadata = {
     "price match guarantee",
   ],
   openGraph: {
-    title: "Free Price Matcher Tool (15/day) | Find the Best Price Online",
+    title: "Free Price Matcher Tool | Find the Best Price Online",
     description:
-      "Paste a product link and find the best price online in seconds. Free 15/day. Upgrade for 50/day or unlimited.",
+      "Paste a product link and find the best price online in seconds. Free to use with no account required.",
     type: "website",
   },
 };
@@ -67,7 +66,7 @@ const faqJsonLd = {
       acceptedAnswer: {
         "@type": "Answer",
         text:
-          "Yes. You can run up to 15 price matches per day for free without creating an account. If you need more, Shopping Cloud Starter includes 50 per day, and Basic/Pro includes unlimited usage.",
+          "Yes. The price matcher is free to use and does not require an account.",
       },
     },
     {
@@ -142,15 +141,14 @@ const features = [
   { name: "Direct Deal Links", description: "Click through to verify the price and buy from the retailer" },
   { name: "Match Confidence Labels", description: "Exact vs variant matches to reduce wrong results" },
   { name: "Overpaying Verdict", description: "Shows whether you're likely overpaying compared to current results" },
-  { name: "15/day Free Usage", description: "No login required for up to 15 price matches per day" },
-  { name: "Starter 50/day", description: "Upgrade to Shopping Cloud Starter for more daily checks" },
-  { name: "Unlimited on Basic/Pro", description: "Power users get unlimited price matching" },
+  { name: "Free to use", description: "No purchase required" },
+  { name: "No account required", description: "Start with a product link" },
 ];
 
 const faqs = [
   {
     q: "Is this price matcher really free?",
-    a: "Yes. You get 15 price matches per day for free with no login required. Upgrade to Shopping Cloud Starter for 50/day or Basic/Pro for unlimited usage.",
+    a: "Yes. The tool is free to use without creating an account or buying a subscription.",
   },
   {
     q: "Does it show the link to the cheaper price?",
@@ -189,7 +187,7 @@ export default function PriceMatcherPage() {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0 0V6m0 8v2m6-5h2M4 11H2m15.364-4.364L19.78 5.22M4.22 18.78l1.414-1.414m0-12.728L4.22 5.22m15.56 13.56-1.414-1.414" />
               </svg>
-              Free Price Matcher (15/day)
+              Free Price Matcher
             </div>
 
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -198,12 +196,12 @@ export default function PriceMatcherPage() {
 
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Paste a product link and instantly see the best price we can find across the web—plus direct links to verify the deal.
-              Free 15/day. Upgrade for 50/day or unlimited.
+              Use the price matcher without an account or subscription.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
               <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 border border-gray-200">
-                No login required (15/day)
+                No login required
               </span>
               <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 border border-gray-200">
                 Direct &quot;View Deal&quot; links
@@ -269,14 +267,8 @@ export default function PriceMatcherPage() {
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Usage limits</h3>
-                <p className="text-gray-700">
-                  Free users get <strong>15 price matches per day</strong>. Need more?{" "}
-                  <Link href="/clouds/shopping-cloud" className="text-emerald-700 font-semibold hover:underline">
-                    Shopping Cloud
-                  </Link>{" "}
-                  includes <strong>Starter (50/day)</strong> and <strong>Basic/Pro (unlimited)</strong>.
-                </p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Free to use</h3>
+                <p className="text-gray-700">No subscription or account is needed to compare product prices.</p>
               </div>
             </div>
           </section>

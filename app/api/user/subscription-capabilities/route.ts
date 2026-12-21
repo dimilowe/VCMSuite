@@ -30,6 +30,7 @@ export async function GET() {
     return NextResponse.json({
       isLoggedIn: true,
       ...capabilities,
+      canSavePresets: true,
     });
   } catch (error) {
     console.error("[API] Error fetching subscription capabilities:", error);

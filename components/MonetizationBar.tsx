@@ -55,8 +55,7 @@ export default function MonetizationBar() {
             <div className="flex min-w-0 items-center gap-2">
               <Sparkles className="hidden h-5 w-5 flex-shrink-0 text-emerald-400 sm:block" />
               <span className="truncate text-sm text-gray-200">
-                <span className="font-semibold text-white">Core tools stay free.</span>
-                <span className="hidden sm:inline"> Pro unlocks selected AI, API, and advanced media tools.</span>
+                <span className="font-semibold text-white">All VCM Suite tools are free to use.</span>
               </span>
             </div>
 

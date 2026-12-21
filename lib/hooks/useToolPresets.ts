@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { GLOBAL_SUBSCRIPTION_SHORT_LABEL } from "@/lib/pricing/globalPlan";
 
 export type ToolPresetRecord<TPresetJson> = {
   id: string;
@@ -29,7 +28,7 @@ export function useToolPresets<TPresetJson>({
         const data = await res.json();
         setPresets((data.presets || []) as ToolPresetRecord<TPresetJson>[]);
       } catch {
-        // Presets are optional if user is not logged in/subscribed.
+        // Presets are optional when the user is not signed in.
       }
     }
 
@@ -58,8 +57,6 @@ export function useToolPresets<TPresetJson>({
         if (!response.ok) {
           if (response.status === 401) {
             alert("Please sign in to save presets.");
-          } else if (response.status === 403 || data.code === "SUBSCRIPTION_REQUIRED") {
-            alert(`Preset saving is part of the ${GLOBAL_SUBSCRIPTION_SHORT_LABEL} global subscription. Visit Pricing to unlock it.`);
           } else {
             alert("Failed to save preset.");
           }

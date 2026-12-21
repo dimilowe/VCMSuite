@@ -35,6 +35,7 @@ export function ToolPresetBar<TPreset extends NamedPreset>({
 }: ToolPresetBarProps<TPreset>) {
   const pathname = usePathname();
   const [resolvedCanSave, setResolvedCanSave] = useState<boolean>(canSave ?? false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [usageHint, setUsageHint] = useState<string | null>(null);
 
   useEffect(() => {
@@ -48,15 +49,22 @@ export function ToolPresetBar<TPreset extends NamedPreset>({
       try {
         const res = await fetch("/api/user/subscription-capabilities");
         if (!res.ok) {
-          if (!cancelled) setResolvedCanSave(false);
+          if (!cancelled) {
+            setResolvedCanSave(false);
+            setIsLoggedIn(false);
+          }
           return;
         }
         const data = await res.json();
         if (!cancelled) {
           setResolvedCanSave(Boolean(data?.canSavePresets));
+          setIsLoggedIn(Boolean(data?.isLoggedIn));
         }
       } catch {
-        if (!cancelled) setResolvedCanSave(false);
+        if (!cancelled) {
+          setResolvedCanSave(false);
+          setIsLoggedIn(false);
+        }
       }
     }
 
@@ -124,7 +132,8 @@ export function ToolPresetBar<TPreset extends NamedPreset>({
       </div>
       {!resolvedCanSave && (
         <p className="text-xs text-gray-500 mt-2">
-          {usageHint || lockedMessage} <a href="/pricing" className="text-orange-600 hover:text-orange-700">See plans</a>
+          {!isLoggedIn ? "Sign in to save presets." : usageHint || lockedMessage}{" "}
+          {!isLoggedIn && <a href="/sign-in" className="text-orange-600 hover:text-orange-700">Sign in</a>}
           <span className="block mt-1 text-[11px] text-amber-700">Close tab = presets are only kept locally unless saved.</span>
         </p>
       )}

@@ -9,10 +9,7 @@ export async function GET(request: NextRequest) {
     const session = await getIronSession<UserSessionData>(await cookies(), userSessionOptions);
     
     if (!session.isLoggedIn || !session.userId) {
-      return NextResponse.json(
-        { error: "AUTH_REQUIRED", message: "You must be signed in to view runs." },
-        { status: 401 }
-      );
+      return NextResponse.json({ runs: [], requiresSignIn: true });
     }
     
     const userId = parseInt(session.userId, 10);

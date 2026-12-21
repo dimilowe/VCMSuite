@@ -138,7 +138,7 @@ export default async function BuyLensPage() {
               { title: "Transparent Ranking", desc: "See exactly why each result ranks where it does" },
               { title: "Source Status Tracking", desc: "Know which sites were scanned successfully" },
               { title: "Budget Limits", desc: "Set a max budget to filter out expensive options" },
-              { title: "Past Runs History", desc: "View your last 10 searches" },
+              { title: "Past Runs History", desc: "Sign in to save and revisit your last 10 searches" },
               { title: "Privacy Focused", desc: "No raw HTML stored, robots.txt respected" },
             ].map((feature) => (
               <div key={feature.title} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
@@ -228,8 +228,8 @@ export default async function BuyLensPage() {
                 a: "Yes. BuyLens is currently free to use."
               },
               {
-                q: "How many searches can I run per day?",
-                a: "Each signed-in account can run up to 10 BuyLens searches per day."
+                q: "Do searches require payment or an account?",
+                a: "BuyLens searches are free and do not require an account. Fair-use request limits help protect the service."
               },
               {
                 q: "Can I see my past searches?",

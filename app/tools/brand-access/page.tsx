@@ -134,7 +134,7 @@ export default function BrandAccessPage() {
         <section className="py-12 md:py-16 bg-gradient-to-b from-zinc-50 to-white">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium mb-4">
-              <span>Pro Tool</span>
+              <span>Free Tool</span>
               <span className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
               <span>Intelligence Cloud</span>
             </div>

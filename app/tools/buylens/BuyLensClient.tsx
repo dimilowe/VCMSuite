@@ -41,7 +41,7 @@ interface BuyLensSource {
 }
 
 interface BuyLensRunResponse {
-  runId: string;
+  runId: string | null;
   status: "success" | "partial" | "failed";
   intent: any;
   results: BuyLensResult[];
@@ -75,6 +75,7 @@ export default function BuyLensClient() {
   
   const [pastRuns, setPastRuns] = useState<PastRun[]>([]);
   const [loadingPastRuns, setLoadingPastRuns] = useState(false);
+  const [historyRequiresSignIn, setHistoryRequiresSignIn] = useState(false);
 
   useEffect(() => {
     fetchPastRuns();
@@ -87,6 +88,7 @@ export default function BuyLensClient() {
       const data = await res.json();
       if (data.runs) {
         setPastRuns(data.runs);
+        setHistoryRequiresSignIn(Boolean(data.requiresSignIn));
       }
     } catch (e) {
       console.error("Failed to fetch past runs:", e);
@@ -135,10 +137,8 @@ export default function BuyLensClient() {
       const data = await res.json();
 
       if (!res.ok) {
-        if (data.error === "AUTH_REQUIRED") {
-          setError("Please sign in to use BuyLens.");
-        } else if (data.error === "RATE_LIMIT") {
-          setError(data.message || "Daily limit reached. Try again tomorrow.");
+        if (data.error === "RATE_LIMIT") {
+          setError(data.message || "Please wait and try again.");
         } else {
           setError(data.message || "Something went wrong. Please try again.");
         }
@@ -423,7 +423,11 @@ export default function BuyLensClient() {
         </div>
         
         {pastRuns.length === 0 ? (
-          <p className="text-gray-500 text-center py-4">No past runs yet. Run your first search above!</p>
+          <p className="text-gray-500 text-center py-4">
+            {historyRequiresSignIn
+              ? "Sign in to keep and revisit your past searches. You can use BuyLens without an account."
+              : "No past runs yet. Run your first search above!"}
+          </p>
         ) : (
           <div className="space-y-2">
             {pastRuns.map((run) => (

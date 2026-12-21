@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Search, Lock, ExternalLink, Copy, Check, Send, Loader2, Globe, Sparkles, AlertCircle } from "lucide-react";
+import { Search, ExternalLink, Copy, Check, Send, Loader2, Globe, Sparkles, AlertCircle } from "lucide-react";
 
 interface BrandEntry {
   id: string;
@@ -20,8 +20,6 @@ interface BrandEntry {
 interface ListResponse {
   entries: BrandEntry[];
   totalCount: number;
-  isPro: boolean;
-  previewMode: boolean;
 }
 
 const CONTACT_TYPES = [
@@ -39,8 +37,6 @@ const CONTACT_TYPES = [
 export default function BrandAccessClient() {
   const [entries, setEntries] = useState<BrandEntry[]>([]);
   const [totalCount, setTotalCount] = useState(0);
-  const [isPro, setIsPro] = useState(false);
-  const [previewMode, setPreviewMode] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -88,8 +84,6 @@ export default function BrandAccessClient() {
       const data: ListResponse = await res.json();
       setEntries(data.entries);
       setTotalCount(data.totalCount);
-      setIsPro(data.isPro);
-      setPreviewMode(data.previewMode);
     } catch {
       setError("Failed to load entries. Please try again.");
     } finally {
@@ -393,30 +387,6 @@ export default function BrandAccessClient() {
         </select>
       </div>
 
-      {previewMode && (
-        <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl p-6">
-          <div className="flex items-start gap-4">
-            <div className="p-2 bg-orange-100 rounded-lg">
-              <Lock className="w-5 h-5 text-orange-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-semibold text-zinc-900 mb-1">
-                Unlock Full Access with Intelligence Pro
-              </h3>
-              <p className="text-sm text-zinc-600 mb-3">
-                You&apos;re viewing a preview. Upgrade to reveal all {totalCount} contact paths.
-              </p>
-              <a
-                href="/pricing"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500 text-white text-sm font-medium rounded-lg hover:bg-orange-600 transition-colors"
-              >
-                Unlock Pro
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
       {loading && (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
@@ -478,12 +448,7 @@ export default function BrandAccessClient() {
                     )}
                   </td>
                   <td className="py-3 px-4">
-                    {entry.locked ? (
-                      <span className="inline-flex items-center gap-1 text-zinc-400">
-                        <Lock className="w-4 h-4" />
-                        <span className="blur-sm select-none">https://...</span>
-                      </span>
-                    ) : entry.contact_url ? (
+                    {entry.contact_url ? (
                       <div className="flex items-center gap-2">
                         <a
                           href={entry.contact_url}
@@ -526,7 +491,6 @@ export default function BrandAccessClient() {
       {!loading && entries.length > 0 && (
         <p className="text-sm text-zinc-500 text-center">
           Showing {entries.length} of {totalCount} entries
-          {previewMode && " (preview mode)"}
         </p>
       )}
 

@@ -155,9 +155,8 @@ export async function POST(request: NextRequest) {
 
     const rateLimit = checkRateLimit(ip, 'price-matcher');
     if (!rateLimit.allowed) {
-      const hours = Math.ceil(rateLimit.resetIn / 3600000);
       return NextResponse.json(
-        { error: `Rate limit exceeded. You've used all 15 daily searches. Try again in ${hours} hour(s) or upgrade to Shopping Cloud for more.` },
+        { error: 'Too many searches in a short period. Please wait and try again.' },
         { status: 429 }
       );
     }
@@ -311,7 +310,6 @@ Find this product or close alternatives at other retailers with their current pr
       bestDeal,
       verdict,
       savings,
-      remaining: rateLimit.remaining,
     });
 
   } catch (error) {

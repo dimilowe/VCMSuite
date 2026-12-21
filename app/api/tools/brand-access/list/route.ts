@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUserWithTier } from '@/lib/pricing/getCurrentUserWithTier';
-import { getCloudEntitlementsForUser, hasAccess } from '@/lib/cloudEntitlements';
 import { listEntries, getTotalCount } from '@/lib/brandAccess/db';
 import type { ContactType } from '@/lib/brandAccess/types';
 
@@ -25,17 +23,9 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const user = await getCurrentUserWithTier();
-    let isPro = false;
-
-    if (user) {
-      const entitlements = await getCloudEntitlementsForUser(parseInt(user.id, 10));
-      isPro = hasAccess(entitlements, 'intelligence', 'pro');
-    }
-
     const entries = await listEntries(
       { q, type: type || undefined, tag, limit },
-      isPro
+      true
     );
 
     const totalCount = await getTotalCount();
@@ -43,8 +33,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       entries,
       totalCount,
-      isPro,
-      previewMode: !isPro
     });
   } catch (error) {
     console.error('Brand Access list error:', error);

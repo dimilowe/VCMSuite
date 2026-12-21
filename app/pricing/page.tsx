@@ -326,7 +326,7 @@ function PricingPageContent() {
         <section className="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
           <h3 className="text-2xl font-bold text-zinc-900">Need AI or advanced media tools?</h3>
           <p className="mt-2 text-zinc-700">
-            Pro unlocks selected subscription-gated AI, API-powered, and intensive media tools. Core local tools stay free.
+            Every VCM Suite tool is free to use. Pro plans cover additional subscription benefits outside the tool library.
           </p>
           <button
             onClick={handleSubscribe}

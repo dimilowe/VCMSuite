@@ -3,7 +3,6 @@ import { query } from "@/lib/db";
 import { getIronSession } from "iron-session";
 import { cookies } from "next/headers";
 import { UserSessionData, userSessionOptions } from "@/lib/user-session";
-import { getSubscriptionCapabilitiesForUser } from "@/lib/subscription/capabilities";
 import { normalizeCloudId } from "@/lib/cloud/normalizeCloudId";
 
 export async function GET(request: NextRequest) {
@@ -68,18 +67,6 @@ export async function POST(request: NextRequest) {
     const userId = parseInt(session.userId, 10);
     if (!Number.isFinite(userId)) {
       return NextResponse.json({ error: "Invalid user session" }, { status: 401 });
-    }
-
-    const capabilities = await getSubscriptionCapabilitiesForUser(userId);
-    if (!capabilities.canSavePresets) {
-      return NextResponse.json(
-        {
-          error: "Saving presets requires an active global subscription.",
-          code: "SUBSCRIPTION_REQUIRED",
-          upgrade_url: "/pricing",
-        },
-        { status: 403 }
-      );
     }
 
     const body = await request.json();
