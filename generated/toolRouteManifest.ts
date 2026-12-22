@@ -3233,8 +3233,8 @@ export const generatedToolRouteManifest = [
   },
   {
     "slug": "price-matcher",
-    "name": "Price Matcher Tool (15/day)",
-    "description": "Paste a product link and instantly find the best price online. Our free price matcher compares results, shows the best deal link, and helps you avoid overpaying. 15 searches/day free. Upgrade for more.",
+    "name": "Price Matcher Tool",
+    "description": "Paste a product link and instantly find the best price online. Compare results, check direct deal links, and find a better price for free.",
     "category": "business",
     "tags": [
       "business"

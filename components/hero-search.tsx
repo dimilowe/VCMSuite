@@ -135,7 +135,20 @@ export function HeroSearch() {
     fetch("/api/tools/search")
       .then(res => res.json())
       .then(data => {
-        const tools = (data.tools || []).map((tool: ToolFromAPI) => ({
+        const uniqueTools = new Map<string, ToolFromAPI>();
+        for (const tool of (data.tools || []) as ToolFromAPI[]) {
+          const nameKey = tool.name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+          const current = uniqueTools.get(nameKey);
+          const canonicalSlug = tool.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+          if (!current || tool.slug === canonicalSlug) {
+            uniqueTools.set(nameKey, tool);
+          }
+        }
+
+        const tools = [...uniqueTools.values()].map((tool: ToolFromAPI) => ({
           name: tool.name,
           href: `/tools/${tool.slug}`,
           icon: iconMap[tool.icon] || Wrench
@@ -251,7 +264,7 @@ export function HeroSearch() {
           <div className="py-2">
             {filteredSuggestions.map((suggestion, index) => (
               <button
-                key={suggestion.name}
+                key={suggestion.href}
                 onClick={() => handleSelect(suggestion)}
                 className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors ${
                   index === selectedIndex 
