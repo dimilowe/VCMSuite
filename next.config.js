@@ -26,6 +26,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/tools/ai-outfit-generator-tools',
+        destination: '/tools/clusters/ai-outfit-generator-tools',
+        permanent: true,
+      },
+      {
         source: '/clouds',
         destination: '/store',
         permanent: true,
