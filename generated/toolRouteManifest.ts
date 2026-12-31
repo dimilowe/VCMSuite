@@ -1033,14 +1033,14 @@ export const generatedToolRouteManifest = [
   },
   {
     "slug": "collage-maker",
-    "name": "Collage Maker",
-    "description": "Open the Collage Maker tool on VCM Suite.",
-    "category": "utilities",
+    "name": "Photo Collage Maker Online Free",
+    "description": "Arrange up to nine photos in an automatic square collage. Adjust spacing and background color, then download a private 1200px PNG.",
+    "category": "image",
     "tags": [
-      "utilities"
+      "image"
     ],
     "icon": "Star",
-    "iconBg": "bg-stone-500",
+    "iconBg": "bg-sky-500",
     "priority": 1068,
     "engineType": "standalone",
     "inputType": "none",
